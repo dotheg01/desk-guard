@@ -128,3 +128,12 @@ def test_imu_touch_and_shock():
     ev = m.events_since(0)
     assert len(ev) == 2 and ev[0]["peak_g"] < 0.5 <= ev[1]["peak_g"]
     assert len(shocks) == 1
+
+
+def test_ble_packet_decode():
+    import struct
+    from desk_agent.devices.imu_ble import decode_imu
+    pkt = struct.pack("<H9h", 65535, 12, -30, 1003, 391, -4, -7, 178, -59, -386)
+    assert len(pkt) == 20
+    seq, accel = decode_imu(pkt)
+    assert seq == 65535 and accel == (0.012, -0.03, 1.003)

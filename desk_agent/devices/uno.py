@@ -59,14 +59,19 @@ class Uno(UnoBase):
         self.replies = queue.Queue()
         self._write_lock = threading.Lock()
         self._stop = threading.Event()
-        time.sleep(2)  # 포트를 열면 Uno가 리셋된다 (Lab.1 2초 대기)
         self.reader = threading.Thread(target=self._read_loop, daemon=True)
         self.reader.start()
+        time.sleep(2)  # 포트를 열면 Uno가 리셋된다 (Lab.1 2초 대기). 부팅 중 READY는 수신 스레드가 받는다
 
     def _read_loop(self):
         buf = b""
         while not self._stop.is_set():
-            buf += self.ser.read(64)
+            try:
+                buf += self.ser.read(64)
+            except (OSError, TypeError, ValueError):  # 포트가 닫히거나 USB가 빠짐
+                if not self._stop.is_set():
+                    self.on_event("PORT ERROR")
+                return
             while b"\n" in buf:
                 raw, buf = buf.split(b"\n", 1)
                 line = raw.decode(errors="ignore").strip()
@@ -94,6 +99,7 @@ class Uno(UnoBase):
 
     def close(self):
         self._stop.set()
+        self.reader.join(timeout=0.5)
         self.ser.close()
 
 
