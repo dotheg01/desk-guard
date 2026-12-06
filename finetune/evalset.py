@@ -11,7 +11,7 @@
    "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": true}}]}
   {"id": "E040", "category": "no_call", "text": "날씨 알려줘", "expect": []}
 
-  category: check / event / composite / permission / save / last / no_call
+  category: check / event / composite / permission / save / last / no_call / manual(LED 끄기·깃발 내리기)
   scene.hold: null 또는 no_baseline · too_dark · person · unstable · camera
   scene.shock: true면 자리 비움 중 충격 검사 (mode=away, 알림만)
   composite: expect(정책 호출) 다음에 scene 검사와 액션이 이어진다.
@@ -75,6 +75,8 @@ def expand(item):
                       "mode": "present"}
         elif name == "get_last_inspection":
             result = inspection_from_scene(item["scene"]) if item.get("scene") else {"error": "아직 검사 기록이 없음"}
+        elif name in ("set_led", "set_flag"):
+            result = ack(name, args)
         else:
             result = {"ok": True}
         steps.append({"name": name, "arguments": args, "result": result, "group": None})
@@ -116,7 +118,7 @@ def load(path):
 def validate(items):
     """형식 검사: 아이디 중복, 카테고리, 필수 필드, 알 수 없는 물품·구역."""
     problems, seen = [], set()
-    cats = {"check", "event", "composite", "permission", "save", "last", "no_call"}
+    cats = {"check", "event", "composite", "permission", "save", "last", "no_call", "manual"}
     for it in items:
         if it.get("id") in seen:
             problems.append(f"{it.get('id')}: id 중복")

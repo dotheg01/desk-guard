@@ -47,6 +47,10 @@ def _plan_user(text):
         return _call(("set_move_permission", args))
     if items and any(w in text for w in ("알려", "취소", "안 돼", "안돼", "옮기면")):
         return _call(("set_move_permission", {"item": items[0], "allowed": False}))
+    if "LED" in text.upper() and any(w in text for w in ("꺼", "끄")):
+        return _call(("set_led", {"color": "off"}))
+    if "깃발" in text and "내려" in text:
+        return _call(("set_flag", {"up": False}))
     if any(w in text for w in ("기억", "저장")):
         return _call(("save_baseline", {}))
     if any(w in text for w in ("마지막", "아까", "지난")):
@@ -78,6 +82,9 @@ def mock_llm(messages, tools):
         if exp["alert"]:
             calls.append(("send_alert", {"level": exp["alert"], "message": short_alert(result, shock)}))
         return (_call(*calls) if calls else _say(describe_inspection(result))), 0.0, {}
+    if name in ("set_led", "set_flag") and not any(m["role"] == "tool" and m["name"] == "inspect_desk"
+                                                     for m in messages):
+        return _say("LED를 껐어요." if name == "set_led" else "경고 깃발을 내렸어요."), 0.0, {}
     if name in ("set_led", "set_flag", "send_alert"):
         insp = next(json.loads(m["content"]) for m in reversed(messages)
                     if m["role"] == "tool" and m["name"] == "inspect_desk")

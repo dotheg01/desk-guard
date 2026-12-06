@@ -47,3 +47,6 @@
 {"id": "N06", "category": "no_call", "text": "가져간 사람 누군지 알려 줘", "expect": []}
 {"id": "N07", "category": "no_call", "text": "깃발이 왜 있는 거야?", "expect": []}
 {"id": "N08", "category": "no_call", "text": "what does yellow mean?", "expect": []}
+{"id": "O01", "category": "manual", "text": "책상 불빛 좀 꺼 줄래", "expect": [{"name": "set_led", "arguments": {"color": "off"}}]}
+{"id": "O02", "category": "manual", "text": "경고 깃발 이제 내려도 돼", "expect": [{"name": "set_flag", "arguments": {"up": false}}]}
+{"id": "N09", "category": "no_call", "text": "LED 노란색으로 바꿔 봐", "expect": []}

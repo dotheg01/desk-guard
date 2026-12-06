@@ -21,58 +21,32 @@ import random
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from desk_agent.agent import EVENT_AWAY, EVENT_BACK, EVENT_SHOCK  # noqa: E402
 from desk_agent.config import ITEMS, ZONES  # noqa: E402
 from desk_agent.judge import expected_actions, judge  # noqa: E402
 from desk_agent.report import describe_actions, describe_inspection, item_ko, josa, short_alert  # noqa: E402
 from desk_agent.tools import SYSTEM_PROMPT  # noqa: E402
+from phrases import (COLOR_Q, FORBIDDEN_MANUAL, GREETINGS, LAST, MANUAL_OFF, UNSUPPORTED,  # noqa: E402
+                     allow_text, allow_zone_text, check_text, deny_text, eun, ro, save_text, then_check)
 
-# ---------------- 말투 재료 ----------------
+# ---------------- 말투 재료 (finetune/phrases.py) ----------------
 ITEM_WORDS = {
-    "book": ["책", "교재", "노트", "전공책", "공책", "책 한 권"],
-    "cup": ["컵", "머그컵", "머그잔", "텀블러", "커피잔", "잔"],
-    "bottle": ["병", "물병", "페트병", "음료수병", "보틀", "생수병"],
+    "book": ["책", "교재", "노트", "전공책", "공책", "책 한 권", "내 책", "북"],
+    "cup": ["컵", "머그컵", "머그잔", "텀블러", "커피잔", "잔", "머그", "커피컵"],
+    "bottle": ["병", "물병", "페트병", "음료수병", "보틀", "생수병", "물통", "음료병"],
 }
 ZONE_WORDS = {"left": ["왼쪽", "좌측", "왼편"], "center": ["가운데", "중앙", "한가운데"],
               "right": ["오른쪽", "우측", "오른편"]}
-UNKNOWN_ITEMS = ["의자", "노트북", "키보드", "마우스", "휴대폰", "필통", "모니터", "안경"]
-
-CHECK = ["책상 확인해 줘", "내 책상 확인해줘", "책상 검사해 줘", "책상 좀 봐줘", "누가 건드렸는지 봐 줘",
-         "책상 상태 체크", "지금 책상 어때?", "물건 그대로 있어?", "책상 점검해", "뭐 없어진 거 없어?",
-         "확인 좀 해 줄래?", "다시 확인해 줘", "책상 한번 검사해봐", "내 물건들 잘 있나 봐 줘",
-         "책상 위 상태 확인", "검사 시작", "누가 내 책상 만졌어?", "자리 확인해 줘"]
-SAVE = ["지금 책상 기억해 줘", "이 상태 기억해", "지금 상태 저장해 줘", "현재 배치를 기준으로 해 줘",
-        "책상 상태 저장", "지금 모습 기억해둬", "이대로 기억해 줘", "기준 다시 잡아 줘", "지금 상태로 기준 저장해",
-        "이제부터 이게 기준이야", "책상 배치 기억해줘"]
-ALLOW = ["{i}{eun} 옮겨도 돼", "{i}{eun} 움직여도 괜찮아", "{i} 이동은 허용해 줘", "{i}{eun} 건드려도 돼",
-         "{i} 위치 바뀌어도 괜찮아", "{i}{eun} 옮겨져도 알리지 마", "{i}{neun} 상관없어"]
-ALLOW_ZONE = ["{i}{eun} {z}까지는 옮겨도 돼", "{i}{eun} {z}{ro}만 옮겨도 괜찮아", "{i}{eun} {z} 쪽으로는 움직여도 돼",
-              "{i} {z} 이동만 허용해 줘"]
-DENY = ["이제 {i}도 옮기면 알려 줘", "{i} 이동 허용 취소해 줘", "{i}{eun} 다시 옮기면 안 돼", "{i}도 감시해 줘",
-        "{i} 허용 해제", "{i} 다시 지켜봐 줘"]
-THEN_CHECK = ["다시 확인해 줘", "그리고 다시 봐 줘", "다시 검사해 줘", "확인도 해 줘", "그다음 책상 확인"]
-LAST = ["아까 결과 다시 말해 줘", "마지막 검사 결과 알려 줘", "지난 결과 뭐였어?", "방금 결과만 다시 알려줘",
-        "마지막으로 확인한 거 말해 줘", "아까 뭐가 바뀌었다고 했지?", "지난번 검사 요약해 줘"]
-COLOR_Q = ["색깔별 의미가 뭐야?", "노란불은 무슨 뜻이야?", "파란색이면 뭐야?", "LED 색 설명해 줘",
-           "빨간 불 들어오면 뭐야?", "초록불 의미 알려 줘", "깃발 올라가면 무슨 뜻이야?"]
-UNSUPPORTED = ["음악 틀어 줘", "날씨 알려줘", "불 좀 꺼 줘 방 조명", "온도 몇 도야?", "알람 맞춰 줘",
-               "부저 울려 줘", "사진 찍어서 보내 줘", "에어컨 켜", "누가 가져갔는지 얼굴 알려줘", "2 더하기 3은?",
-               "카톡 보내 줘", "LED 밝기 50%로", "깃발 흔들어 줘"]
-GREETINGS = ["안녕", "고마워", "수고했어", "너 뭐 할 수 있어?", "사용법 알려 줘", "넌 누구야?", "좋아"]
+UNKNOWN_ITEMS = ["의자", "노트북", "키보드", "마우스", "휴대폰", "필통", "모니터", "안경", "지갑", "이어폰"]
 
 COLOR_REPLY = ("초록은 변화 없음, 파랑은 물건 이동만, 빨강은 물건이 보이지 않음, 노랑은 누락과 이동이 함께 있다는 뜻이에요. "
                "허용되지 않은 변화가 있으면 경고 깃발이 올라가요.")
 UNSUP_REPLY = "죄송하지만 그 기능은 이 장치에 없어요. 책상 기억, 확인, 이동 허용 설정, 지난 결과 조회를 할 수 있어요."
+MANUAL_REPLY = ("LED 색·깃발 올리기·알림은 책상 검사 결과에 따라서만 바뀌어요. 책상 확인을 요청해 주세요. "
+                "LED 끄기나 깃발 내리기는 바로 할 수 있어요.")
 GREET_REPLY = "안녕하세요! 책상 상태를 기억하고, 물건이 사라지거나 옮겨졌는지 확인해 LED·깃발·알림으로 알려 드려요."
-
-
-def eun(word):
-    return josa(word, ("은", "는"))
-
-
-def ro(word):
-    return josa(word, ("으로", "로")) if not word.endswith("쪽") else "으로"
 
 
 # ---------------- 메시지 ----------------
@@ -181,7 +155,7 @@ def conv_check():
     want = random.choices(["no_change", "touched_no_change", "moved_only", "missing_only", "missing_and_moved", "hold"],
                           [0.14, 0.1, 0.18, 0.2, 0.2, 0.18])[0]
     res, _ = random_inspection(want)
-    msgs = [user(random.choice(CHECK)), call("inspect_desk"), tool("inspect_desk", res)]
+    msgs = [user(check_text()), call("inspect_desk"), tool("inspect_desk", res)]
     if res["status"] != "ok":
         return msgs + [say(describe_inspection(res))]
     return msgs + action_steps(res)
@@ -193,12 +167,12 @@ def perm_args():
     if random.random() < 0.35:
         zones = random.sample(ZONES, random.choice([1, 1, 2]))
         zw = random.choice(ZONE_WORDS[zones[0]])
-        text = random.choice(ALLOW_ZONE).format(i=w, eun=eun(w), z=zw, ro=ro(zw))
+        text = allow_zone_text(w, zw)
         if len(zones) == 2:
             zw2 = random.choice(ZONE_WORDS[zones[1]])
-            text = text.replace(zw, f"{zw}이나 {zw2}", 1)
+            text = text.replace(zw, f"{zw}{josa(zw, ('이나', '나'))} {zw2}", 1)
         return text, {"item": item, "allowed": True, "zones": sorted(zones, key=ZONES.index)}
-    text = random.choice(ALLOW).format(i=w, eun=eun(w), neun=eun(w))
+    text = allow_text(w)
     return text, {"item": item, "allowed": True}
 
 
@@ -227,14 +201,14 @@ def conv_permission():
         w = random.choice(UNKNOWN_ITEMS)
         args = {"item": w, "allowed": True}
         err = {"error": f"등록되지 않은 물품: {w}. 가능한 물품: {list(ITEMS)}"}
-        return [user(random.choice(ALLOW).format(i=w, eun=eun(w), neun=eun(w))), call("set_move_permission", **args),
+        return [user(allow_text(w)), call("set_move_permission", **args),
                 tool("set_move_permission", err),
                 say(f"{w}{eun(w)} 감시 물품이 아니라서 허용 설정을 할 수 없어요. 책·컵·병만 설정할 수 있어요.")]
     if r < 0.35:
         item = random.choice(ITEMS)
         w = random.choice(ITEM_WORDS[item])
         args = {"item": item, "allowed": False}
-        text = random.choice(DENY).format(i=w, eun=eun(w))
+        text = deny_text(w)
     else:
         text, args = perm_args()
     return [user(text), call("set_move_permission", **args), tool("set_move_permission", perm_result(args)),
@@ -243,7 +217,7 @@ def conv_permission():
 
 def conv_composite():
     text, args = perm_args()
-    text = f"{text}. {random.choice(THEN_CHECK)}"
+    text = f"{text}{then_check()}"
     perms = {args["item"]: args.get("zones", "any")}
     want = random.choice(["no_change", "moved_only", "missing_only", "missing_and_moved"])
     res, _ = random_inspection(want, permissions=perms)
@@ -253,7 +227,7 @@ def conv_composite():
 
 def conv_save():
     base = random_baseline()
-    msgs = [user(random.choice(SAVE)), call("save_baseline")]
+    msgs = [user(save_text()), call("save_baseline")]
     r = random.random()
     if r < 0.2:
         err = random.choice([{"error": "사람·손이 보여 기준을 저장하지 않음. 책상에서 손을 뗀 뒤 다시 요청"},
@@ -298,15 +272,27 @@ def conv_last():
 
 def conv_no_tool():
     r = random.random()
-    if r < 0.4:
+    if r < 0.3:
         return [user(random.choice(COLOR_Q)), say(COLOR_REPLY)]
-    if r < 0.8:
+    if r < 0.65:
         return [user(random.choice(UNSUPPORTED)), say(UNSUP_REPLY)]
+    if r < 0.85:  # LED 색·깃발 올리기·알림을 직접 시키는 말: 검사 결과로만 바뀐다고 설명
+        return [user(random.choice(FORBIDDEN_MANUAL)), say(MANUAL_REPLY)]
     return [user(random.choice(GREETINGS)), say(GREET_REPLY)]
 
 
-GENERATORS = [(conv_check, 0.30), (conv_permission, 0.15), (conv_no_tool, 0.15), (conv_event, 0.12),
-              (conv_save, 0.10), (conv_composite, 0.10), (conv_last, 0.08)]
+def conv_manual_off():
+    """끄기·내리기는 안전한 동작이라 검사 없이 바로 실행한다."""
+    name = random.choice(list(MANUAL_OFF))
+    args = {"color": "off"} if name == "set_led" else {"up": False}
+    reply = {"ok": True, "reply": f"ACK {random.randint(1, 999)} " + ("LED off" if name == "set_led" else "SERVO 10"),
+             "rtt_ms": round(random.uniform(3, 15), 1), "attempts": 1}
+    done = "LED를 껐어요." if name == "set_led" else "경고 깃발을 내렸어요."
+    return [user(random.choice(MANUAL_OFF[name])), call(name, **args), tool(name, reply), say(done)]
+
+
+GENERATORS = [(conv_check, 0.29), (conv_permission, 0.15), (conv_no_tool, 0.15), (conv_event, 0.12),
+              (conv_save, 0.10), (conv_composite, 0.10), (conv_last, 0.07), (conv_manual_off, 0.02)]
 
 
 def cut(msgs):
@@ -347,7 +333,10 @@ def main():
     while len(rows) < args.n:
         f = random.choices(funcs, weights)[0]
         msgs = f()
-        if norm(msgs[0]["content"]) in eval_texts:  # 평가 문장과 같으면 버린다 (데이터 누수 방지)
+        text0 = msgs[0]["content"]
+        # 평가 문장과 같으면 버린다 (데이터 누수 방지). 단 [이벤트] 문장은 장치가 만드는 고정 문구라
+        # 평가에서도 말투가 아니라 장면 판단을 보므로 거르지 않는다.
+        if not text0.startswith("[이벤트]") and norm(text0) in eval_texts:
             skipped += 1
             continue
         if not args.full:

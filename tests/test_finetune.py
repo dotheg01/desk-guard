@@ -52,7 +52,8 @@ def test_generator_uses_real_tools(tmp_path):
     for r in rows:
         msgs = r["messages"]
         assert msgs[0]["role"] == "system" and msgs[-1]["role"] == "assistant"
-        assert msgs[1]["content"] not in eval_texts  # 데이터 누수 없음
+        if not msgs[1]["content"].startswith("[이벤트]"):
+            assert msgs[1]["content"] not in eval_texts  # 데이터 누수 없음 (장치 이벤트 고정 문구는 예외)
         for m in msgs:
             for c in m.get("tool_calls") or []:
                 assert c["function"]["name"] in TOOL_NAMES
