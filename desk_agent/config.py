@@ -1,0 +1,80 @@
+"""시스템 전체 설정값.
+
+초기 실험에서 정할 값(신뢰도 기준, 프레임 수, 구역 경계 유예 폭, 조도·IMU 기준)은
+모두 여기 모아 두고, 실험으로 바꾼 값과 근거를 보고서에 기록한다.
+"""
+from dataclasses import dataclass, field
+
+ITEMS = ("book", "cup", "bottle")          # 감시하는 물품 (YOLO COCO 클래스 이름)
+ZONES = ("left", "center", "right")        # 책상 구역 (카메라 화면 가로 3등분)
+ITEM_KO = {"book": "책", "cup": "컵", "bottle": "병"}
+ZONE_KO = {"left": "왼쪽", "center": "가운데", "right": "오른쪽"}
+COLORS = ("green", "red", "blue", "yellow", "off")
+
+
+@dataclass
+class VisionConfig:
+    conf_threshold: float = 0.40     # 이보다 낮은 검출은 버린다
+    frames: int = 5                  # 한 번 검사할 때 찍는 프레임 수 (N)
+    min_agree: int = 4               # N 중 이만큼 일치해야 위치·누락을 확정 (k)
+    zone_bounds: tuple = (1 / 3, 2 / 3)  # 구역 경계 (화면 가로 비율)
+    boundary_margin: float = 0.03    # 경계 ±이 범위의 중심점은 구역 미확정
+    person_label: str = "person"     # 손·몸이 보이면 판정 보류
+    recheck_rounds: int = 1          # IMU 근거 없이 변화가 보이면 다시 찍는 횟수
+
+
+@dataclass
+class LightConfig:
+    ema_alpha: float = 0.3           # Lab.1 Part D의 EMA 계수
+    dark_on: int = 250               # EMA가 이보다 낮아지면 '어두움' (판정 보류)
+    dark_off: int = 320              # EMA가 이보다 높아지면 '밝음' (히스테리시스)
+    samples: int = 8                 # 검사 한 번에 읽는 조도 샘플 수
+
+
+@dataclass
+class ImuConfig:
+    touch_on_g: float = 0.08         # |a| - 1g 편차가 이보다 크면 '건드림' 시작
+    touch_off_g: float = 0.03        # 이보다 작아지면 '건드림' 끝 (히스테리시스)
+    shock_g: float = 0.50            # 이보다 크면 '큰 충격' → 즉시 검사 이벤트
+    min_gap_s: float = 1.0           # 이벤트 사이 최소 간격 (같은 흔들림 중복 방지)
+    stale_s: float = 3.0             # 마지막 패킷이 이보다 오래되면 IMU 사용 불가
+
+
+@dataclass
+class ActuatorConfig:
+    flag_up_deg: int = 100           # 경고 깃발을 올린 각도 (LLM은 각도를 정하지 않는다)
+    flag_down_deg: int = 10
+    ack_timeout_s: float = 1.0
+    retries: int = 1
+
+
+@dataclass
+class AgentConfig:
+    llm_url: str = "http://localhost:8080"
+    max_steps: int = 6               # 한 요청에서 LLM 호출 최대 횟수 (13주차 MAX_STEPS)
+    max_tokens: int = 256
+    alert_max_chars: int = 80
+    state_path: str = "state/desk_state.json"
+    log_path: str = "logs/requests.jsonl"
+
+
+@dataclass
+class MqttConfig:
+    host: str = "localhost"
+    port: int = 1883
+    team_id: str = "team00"          # 실제 팀 ID로 바꾼다
+    username: str = ""               # mosquitto 비밀번호 파일의 계정
+    password: str = ""
+
+    def topic(self, name):
+        return f"aiot-hs/{self.team_id}/{name}"
+
+
+@dataclass
+class Config:
+    vision: VisionConfig = field(default_factory=VisionConfig)
+    light: LightConfig = field(default_factory=LightConfig)
+    imu: ImuConfig = field(default_factory=ImuConfig)
+    actuator: ActuatorConfig = field(default_factory=ActuatorConfig)
+    agent: AgentConfig = field(default_factory=AgentConfig)
+    mqtt: MqttConfig = field(default_factory=MqttConfig)

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+state/
+logs/*.jsonl
+results/*.json
+*.gguf
+*.engine
+*.onnx
+*.pt
+models/
+train*.jsonl
+val*.jsonl
+.venv/
+.DS_Store

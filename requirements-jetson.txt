@@ -1,0 +1,7 @@
+# Jetson Orin Nano (JetPack 6.2, Python 3.10)
+# OpenCV·TensorRT는 JetPack 기본 패키지를 쓴다. ultralytics는 카메라 YOLO 실습 문서(bgloh/ai_iot Camera)대로 설치한다.
+pyserial>=3.5
+requests>=2.31
+paho-mqtt>=1.6
+bleak>=0.21
+ultralytics
