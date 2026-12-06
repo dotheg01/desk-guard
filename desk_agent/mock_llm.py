@@ -7,7 +7,7 @@
 import json
 
 from .judge import expected_actions
-from .report import describe_actions, describe_inspection
+from .report import describe_actions, describe_inspection, short_alert
 
 ITEM_WORDS = {"book": ["책", "교재", "노트"], "cup": ["컵", "머그", "텀블러"], "bottle": ["병", "물병", "페트"]}
 ZONE_WORDS = {"left": ["왼쪽"], "center": ["가운데", "중앙"], "right": ["오른쪽"]}
@@ -76,7 +76,7 @@ def mock_llm(messages, tools):
         if exp["flag"] is not None:
             calls.append(("set_flag", {"up": exp["flag"]}))
         if exp["alert"]:
-            calls.append(("send_alert", {"level": exp["alert"], "message": describe_inspection(result)[:80]}))
+            calls.append(("send_alert", {"level": exp["alert"], "message": short_alert(result, shock)}))
         return (_call(*calls) if calls else _say(describe_inspection(result))), 0.0, {}
     if name in ("set_led", "set_flag", "send_alert"):
         insp = next(json.loads(m["content"]) for m in reversed(messages)

@@ -68,3 +68,16 @@ def describe_actions(led=None, flag=None, alert=None, failures=()):
     for f in failures:
         parts.append(f)
     return (". ".join(parts) + ".") if parts else ""
+
+
+def short_alert(result, shock=False, limit=80):
+    """휴대폰 알림용 짧은 문장: 문장 단위로 붙이다가 limit를 넘기기 전에 멈춘다 (단어 중간에서 자르지 않음)."""
+    sentences = (["자리 비운 사이 큰 충격이 있었어요."] if shock else []) + \
+        [x.strip() + "." for x in describe_inspection(result).split(".") if x.strip()]
+    out = ""
+    for sentence in sentences:
+        nxt = (out + " " + sentence).strip()
+        if len(nxt) > limit:
+            break
+        out = nxt
+    return out or sentences[0][:limit]
