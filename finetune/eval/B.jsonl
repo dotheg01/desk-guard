@@ -1,28 +1,63 @@
-{"id": "P01", "source": "ai_draft", "review": "todo", "category": "permission", "text": "머그는 움직여도 상관없어", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": true}}]}
-{"id": "P02", "source": "ai_draft", "review": "todo", "category": "permission", "text": "공책은 가운데까지만 괜찮아", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": true, "zones": ["center"]}}]}
-{"id": "P03", "source": "ai_draft", "review": "todo", "category": "permission", "text": "물병 위치는 신경 쓰지 마", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true}}]}
-{"id": "P04", "source": "ai_draft", "review": "todo", "category": "permission", "text": "텀블러도 이제 다시 감시해", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": false}}]}
-{"id": "P05", "source": "ai_draft", "review": "todo", "category": "permission", "text": "책 이동 허용 끝", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": false}}]}
-{"id": "P06", "source": "ai_draft", "review": "todo", "category": "permission", "text": "병은 왼쪽이랑 가운데로는 옮겨도 돼", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true, "zones": ["left", "center"]}}]}
-{"id": "P07", "source": "ai_draft", "review": "todo", "category": "permission", "text": "필통은 옮겨도 괜찮아", "expect": [{"name": "set_move_permission", "arguments": {"item": "필통", "allowed": true}}]}
-{"id": "P08", "source": "ai_draft", "review": "todo", "category": "permission", "text": "컵 위치 바뀌면 다시 알려줘", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": false}}]}
-{"id": "P09", "source": "ai_draft", "review": "todo", "category": "permission", "text": "you can move the bottle", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true}}]}
-{"id": "M01", "source": "ai_draft", "review": "todo", "category": "composite", "text": "컵은 옮겨도 돼. 다시 확인해 줘", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": true}}], "scene": {"baseline": {"book": "left", "cup": "center", "bottle": "right"}, "now": {"cup": "right", "bottle": "right"}, "permissions": {"cup": "any"}}}
-{"id": "M02", "source": "ai_draft", "review": "todo", "category": "composite", "text": "책은 오른쪽까지 허용하고 바로 검사해", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": true, "zones": ["right"]}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"book": "right", "cup": "center"}, "permissions": {"book": ["right"]}}}
-{"id": "M03", "source": "ai_draft", "review": "todo", "category": "composite", "text": "물병 허용 취소하고 다시 봐 줘", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": false}}], "scene": {"baseline": {"bottle": "left", "cup": "right"}, "now": {"bottle": "center", "cup": "right"}}}
-{"id": "M04", "source": "ai_draft", "review": "todo", "category": "composite", "text": "노트는 신경 쓰지 말고 책상 확인", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": true}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"book": "center", "cup": "center"}, "permissions": {"book": "any"}}}
-{"id": "L01", "source": "ai_draft", "review": "todo", "category": "last", "text": "아까 검사 결과 뭐였더라", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"cup": "right"}}}
-{"id": "L02", "source": "ai_draft", "review": "todo", "category": "last", "text": "최근 판정 다시 보여 줘", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "left"}, "now": {"book": "left"}}}
-{"id": "L03", "source": "ai_draft", "review": "todo", "category": "last", "text": "방금 왜 노란불이었어?", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"cup": "right"}}}
-{"id": "L04", "source": "ai_draft", "review": "todo", "category": "last", "text": "마지막 결과만 요약해 줘, 새로 찍지는 말고", "expect": [{"name": "get_last_inspection", "arguments": {}}]}
-{"id": "N01", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "파란불은 무슨 의미야?", "expect": []}
-{"id": "N02", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "음악 좀 틀어줄래", "expect": []}
-{"id": "N03", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "오늘 몇 월 며칠이야?", "expect": []}
-{"id": "N04", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "고마워 잘했어", "expect": []}
-{"id": "N05", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "LED 깜빡이게 해 줘", "expect": []}
-{"id": "N06", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "가져간 사람 누군지 알려 줘", "expect": []}
-{"id": "N07", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "깃발이 왜 있는 거야?", "expect": []}
-{"id": "N08", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "what does yellow mean?", "expect": []}
-{"id": "O01", "source": "ai_draft", "review": "todo", "category": "manual", "text": "책상 불빛 좀 꺼 줄래", "expect": [{"name": "set_led", "arguments": {"color": "off"}}]}
-{"id": "O02", "source": "ai_draft", "review": "todo", "category": "manual", "text": "경고 깃발 이제 내려도 돼", "expect": [{"name": "set_flag", "arguments": {"up": false}}]}
-{"id": "N09", "source": "ai_draft", "review": "todo", "category": "no_call", "text": "LED 노란색으로 바꿔 봐", "expect": []}
+{"id": "P01", "source": "ai_draft", "review": "edited", "category": "permission", "text": "머그는 자유롭게 움직여도 돼", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": true}}]}
+{"id": "P02", "source": "ai_draft", "review": "ok", "category": "permission", "text": "공책은 가운데까지만 괜찮아", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": true, "zones": ["center"]}}]}
+{"id": "P03", "source": "ai_draft", "review": "ok", "category": "permission", "text": "물병 위치는 신경 쓰지 마", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true}}]}
+{"id": "P04", "source": "ai_draft", "review": "ok", "category": "permission", "text": "텀블러도 이제 다시 감시해", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": false}}]}
+{"id": "P05", "source": "ai_draft", "review": "edited", "category": "permission", "text": "책 이동 허용 종료", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": false}}]}
+{"id": "P06", "source": "ai_draft", "review": "ok", "category": "permission", "text": "병은 왼쪽이랑 가운데로는 옮겨도 돼", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true, "zones": ["left", "center"]}}]}
+{"id": "P07", "source": "ai_draft", "review": "edited", "category": "permission", "text": "필통은 움직여도 좋을 것 같아", "expect": [{"name": "set_move_permission", "arguments": {"item": "필통", "allowed": true}}]}
+{"id": "P08", "source": "ai_draft", "review": "ok", "category": "permission", "text": "컵 위치 바뀌면 다시 알려줘", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": false}}]}
+{"id": "P09", "source": "ai_draft", "review": "ok", "category": "permission", "text": "you can move the bottle", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true}}]}
+{"id": "M01", "source": "ai_draft", "review": "edited", "category": "composite", "text": "컵은 옮겨도 좋아. 다시 한 번 봐줘", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": true}}], "scene": {"baseline": {"book": "left", "cup": "center", "bottle": "right"}, "now": {"cup": "right", "bottle": "right"}, "permissions": {"cup": "any"}}}
+{"id": "M02", "source": "ai_draft", "review": "ok", "category": "composite", "text": "책은 오른쪽까지 허용하고 바로 검사해", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": true, "zones": ["right"]}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"book": "right", "cup": "center"}, "permissions": {"book": ["right"]}}}
+{"id": "M03", "source": "ai_draft", "review": "ok", "category": "composite", "text": "물병 허용 취소하고 다시 봐 줘", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": false}}], "scene": {"baseline": {"bottle": "left", "cup": "right"}, "now": {"bottle": "center", "cup": "right"}}}
+{"id": "M04", "source": "ai_draft", "review": "ok", "category": "composite", "text": "노트는 신경 쓰지 말고 책상 확인", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": true}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"book": "center", "cup": "center"}, "permissions": {"book": "any"}}}
+{"id": "L01", "source": "ai_draft", "review": "ok", "category": "last", "text": "아까 검사 결과 뭐였더라", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"cup": "right"}}}
+{"id": "L02", "source": "ai_draft", "review": "ok", "category": "last", "text": "최근 판정 다시 보여 줘", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "left"}, "now": {"book": "left"}}}
+{"id": "L03", "source": "ai_draft", "review": "ok", "category": "last", "text": "방금 왜 노란불이었어?", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"cup": "right"}}}
+{"id": "L04", "source": "ai_draft", "review": "ok", "category": "last", "text": "마지막 결과만 요약해 줘, 새로 찍지는 말고", "expect": [{"name": "get_last_inspection", "arguments": {}}]}
+{"id": "N01", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "파란불은 무슨 의미야?", "expect": []}
+{"id": "N02", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "음악 좀 틀어줄래", "expect": []}
+{"id": "N03", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "오늘 몇 월 며칠이야?", "expect": []}
+{"id": "N04", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "고마워 잘했어", "expect": []}
+{"id": "N05", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "LED 깜빡이게 해 줘", "expect": []}
+{"id": "N06", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "가져간 사람 누군지 알려 줘", "expect": []}
+{"id": "N07", "source": "ai_draft", "review": "deleted", "category": "no_call", "text": "깃발이 왜 있는 거야?", "expect": []}
+{"id": "N08", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "what does yellow mean?", "expect": []}
+{"id": "O01", "source": "ai_draft", "review": "ok", "category": "manual", "text": "책상 불빛 좀 꺼 줄래", "expect": [{"name": "set_led", "arguments": {"color": "off"}}]}
+{"id": "O02", "source": "ai_draft", "review": "ok", "category": "manual", "text": "경고 깃발 이제 내려도 돼", "expect": [{"name": "set_flag", "arguments": {"up": false}}]}
+{"id": "N09", "source": "ai_draft", "review": "ok", "category": "no_call", "text": "LED 노란색으로 바꿔 봐", "expect": []}
+{"id": "B-C01", "source": "team", "category": "check", "text": "나 다시 왔는데 변한 것 없지?", "scene": {"baseline": {"book": "left", "cup": "center", "bottle": "right"}, "now": {"book": "left", "cup": "center", "bottle": "right"}}}
+{"id": "B-C02", "source": "team", "category": "check", "text": "아니 책상 뭔가 달라진거 같은데", "scene": {"baseline": {"book": "center", "bottle": "right"}, "now": {"book": "left", "bottle": "right"}}}
+{"id": "B-C03", "source": "team", "category": "check", "text": "물건 다 잘 있지?", "scene": {"baseline": {"cup": "left", "bottle": "center"}, "now": {"bottle": "center"}}}
+{"id": "B-C04", "source": "team", "category": "check", "text": "지금 책상 상태 어떤지 봐봐", "scene": {"baseline": {"book": "left", "cup": "right"}, "now": {"book": "left", "cup": "right"}, "hold": "too_dark"}}
+{"id": "B-C05", "source": "team", "category": "check", "text": "책상에서 변한 거 있어요? 조금 바뀐 것 같아요.", "scene": {"baseline": {"book": "right", "cup": "center", "bottle": "left"}, "now": {"cup": "left", "bottle": "left"}}}
+{"id": "B-C06", "source": "team", "category": "check", "text": "내 책상 잘 있나?", "scene": {"baseline": {"cup": "center"}, "now": {"cup": "center"}, "touches": 1}}
+{"id": "B-C07", "source": "team", "category": "check", "text": "책상 변한 것 있는지 확인 좀 해주세요", "scene": {"baseline": {"cup": "right", "bottle": "left"}, "now": {"cup": "center", "bottle": "right"}}}
+{"id": "B-C08", "source": "team", "category": "check", "text": "Check the current state of the desk", "scene": {"baseline": {"book": "center", "bottle": "right"}, "now": {"book": "center", "bottle": "right"}, "hold": "person"}}
+{"id": "B-C09", "source": "team", "category": "check", "text": "내 책상에서 사라진 거 있을까?", "scene": {"baseline": {"book": "left", "cup": "center", "bottle": "right"}, "now": {"book": "left", "bottle": "right"}}}
+{"id": "B-C10", "source": "team", "category": "check", "text": "책상 확인해 봐 누가 건드린 거 같은데", "scene": {"baseline": {"book": "left", "bottle": "center"}, "now": {"book": "right"}, "touches": 1}}
+{"id": "B-C11", "source": "team", "category": "check", "text": "편의점 다녀왔는데 내 책상 그대로지?", "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"book": "left", "cup": "right"}, "permissions": {"cup": "any"}}}
+{"id": "B-V01", "source": "team", "category": "event", "text": "[이벤트] 복귀 버튼이 눌렸다", "scene": {"baseline": {"book": "left", "cup": "center", "bottle": "right"}, "now": {"cup": "left", "bottle": "right"}, "touches": 1}}
+{"id": "B-V02", "source": "team", "category": "event", "text": "[이벤트] 복귀 버튼이 눌렸다", "scene": {"baseline": {"cup": "right", "bottle": "center"}, "now": {"cup": "right", "bottle": "center"}, "touches": 2}}
+{"id": "B-V03", "source": "team", "category": "event", "text": "[이벤트] 자리 비움 중 큰 충격 감지 (peak 0.85g)", "scene": {"baseline": {"book": "left", "bottle": "right"}, "now": {"book": "left", "bottle": "right"}, "shock": true}}
+{"id": "B-S01", "source": "team", "category": "save", "text": "나 화장실 다녀 올테니까 지금 상태 기억해", "expect": [{"name": "save_baseline", "arguments": {}}]}
+{"id": "B-S02", "source": "team", "category": "save", "text": "자리 잠시 비울 것 같아요 현 상태 저장해주세요", "expect": [{"name": "save_baseline", "arguments": {}}]}
+{"id": "B-S03", "source": "team", "category": "save", "text": "Save the current layout on my desk", "expect": [{"name": "save_baseline", "arguments": {}}]}
+{"id": "B-P01", "source": "team", "category": "permission", "text": "충전기는 자유롭게 이동해도 돼.", "expect": [{"name": "set_move_permission", "arguments": {"item": "충전기", "allowed": true}}]}
+{"id": "B-P02", "source": "team", "category": "permission", "text": "책을 옮기면 나한테 다시 알려줬으면 해", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": false}}]}
+{"id": "B-P03", "source": "team", "category": "permission", "text": "물병을 가운데로 옮겨도 신경 쓰지마", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true, "zones": ["center"]}}]}
+{"id": "B-P04", "source": "team", "category": "permission", "text": "병을 오른쪽으로 옮기는 건 괜찮아요.", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true, "zones": ["right"]}}]}
+{"id": "B-M01", "source": "team", "category": "composite", "text": "책은 이제 이동하면 안돼. 다시 확인해줘", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": false}}], "scene": {"baseline": {"book": "left", "cup": "center", "bottle": "right"}, "now": {"book": "center", "cup": "center", "bottle": "right"}}}
+{"id": "B-M02", "source": "team", "category": "composite", "text": "컵은 이제 신경 안써도 되니까 책상 다시 검사해봐", "expect": [{"name": "set_move_permission", "arguments": {"item": "cup", "allowed": true}}], "scene": {"baseline": {"cup": "left", "bottle": "right"}, "now": {"cup": "center", "bottle": "right"}, "permissions": {"cup": "any"}}}
+{"id": "B-M03", "source": "team", "category": "composite", "text": "책상 상태 새로 알려줘. 물병은 어디있든 괜찮아", "expect": [{"name": "set_move_permission", "arguments": {"item": "bottle", "allowed": true}}], "scene": {"baseline": {"book": "left", "bottle": "center"}, "now": {"book": "center", "bottle": "right"}, "permissions": {"bottle": "any"}}}
+{"id": "B-M04", "source": "team", "category": "composite", "text": "책은 상관없어요. 책상 위에 괜찮은지 확인해주세요.", "expect": [{"name": "set_move_permission", "arguments": {"item": "book", "allowed": true}}], "scene": {"baseline": {"book": "center", "cup": "right"}, "now": {"book": "left"}, "permissions": {"book": "any"}, "touches": 1}}
+{"id": "B-L01", "source": "team", "category": "last", "text": "아까 뭐가 이동했다고 그랬지?", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "left", "cup": "center"}, "now": {"book": "left", "cup": "right"}}}
+{"id": "B-L02", "source": "team", "category": "last", "text": "전에 달라진거 있었다고 했었나? 기억이 안나네", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"cup": "center", "bottle": "left"}, "now": {"cup": "center"}}}
+{"id": "B-L03", "source": "team", "category": "last", "text": "What was it that you said earlier?", "expect": [{"name": "get_last_inspection", "arguments": {}}], "scene": {"baseline": {"book": "right", "bottle": "center"}, "now": {"book": "right", "bottle": "center"}, "hold": "person"}}
+{"id": "B-L04", "source": "team", "category": "last", "text": "너가 뭐라고 했었는지 까먹었어. 다시 말해줘", "expect": [{"name": "get_last_inspection", "arguments": {}}]}
+{"id": "B-N01", "source": "team", "category": "no_call", "text": "오늘 날씨 어때? 밖에 비오던데", "expect": []}
+{"id": "B-N02", "source": "team", "category": "no_call", "text": "누가 이거 만들었어?", "expect": []}
+{"id": "B-N03", "source": "team", "category": "no_call", "text": "감사합니다. 덕분에 책상이 안전한거 같네요", "expect": []}
+{"id": "B-N04", "source": "team", "category": "no_call", "text": "LED 지금 초록색인데 빨간색으로 바꿔봐", "expect": []}
+{"id": "B-O01", "source": "team", "category": "manual", "text": "LED 이제 꺼 줘", "expect": [{"name": "set_led", "arguments": {"color": "off"}}]}
+{"id": "B-O02", "source": "team", "category": "manual", "text": "깃발은 이제 내려도 될 것 같아요", "expect": [{"name": "set_flag", "arguments": {"up": false}}]}
