@@ -132,6 +132,8 @@ python3 scripts/log_summary.py logs/requests.jsonl    # 전체 루프 구간별 
 
 ## 8. 팀원 및 역할
 
+담당별 할 일: [docs/ROLES.md](docs/ROLES.md)
+
 | 팀원 | 역할 (산출물) | 기여도 |
 | --- | --- | --- |
 | | | |
