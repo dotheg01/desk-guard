@@ -102,17 +102,36 @@ def first_expect(item):
     return [{"name": steps[0]["name"], "arguments": steps[0]["arguments"]}] if steps else []
 
 
-def load(path):
+DEFAULT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval")
+
+
+def _files(path):
+    if os.path.isdir(path):
+        return sorted(os.path.join(path, f) for f in os.listdir(path) if f.endswith(".jsonl"))
+    return [path]
+
+
+def load_raw(path=DEFAULT_DIR):
+    """삭제 표시한 문항까지 모두 읽는다 (검수 통계용). 각 항목에 '_file'을 붙인다."""
     items = []
-    for n, line in enumerate(open(path, encoding="utf-8"), 1):
-        line = line.strip()
-        if not line or line.startswith("//"):
-            continue
-        try:
-            items.append(json.loads(line))
-        except json.JSONDecodeError as e:
-            raise SystemExit(f"{path}:{n} JSON 오류: {e}")
+    for fp in _files(path):
+        for n, line in enumerate(open(fp, encoding="utf-8"), 1):
+            line = line.strip()
+            if not line or line.startswith("//"):
+                continue
+            try:
+                it = json.loads(line)
+            except json.JSONDecodeError as e:
+                raise SystemExit(f"{fp}:{n} JSON 오류: {e}")
+            it["_file"] = os.path.basename(fp)
+            it["_line"] = n
+            items.append(it)
     return items
+
+
+def load(path=DEFAULT_DIR):
+    """평가에 쓰는 문항 (review가 deleted인 것은 뺀다). path는 파일 또는 폴더(finetune/eval/*.jsonl)."""
+    return [it for it in load_raw(path) if it.get("review") != "deleted"]
 
 
 def validate(items):
@@ -120,28 +139,89 @@ def validate(items):
     problems, seen = [], set()
     cats = {"check", "event", "composite", "permission", "save", "last", "no_call", "manual"}
     for it in items:
+        where = f"{it.get('_file', '')}:{it.get('_line', '')} {it.get('id')}"
+        if it.get("source") not in ("ai_draft", "team"):
+            problems.append(f"{where}: source는 ai_draft 또는 team")
+        if it.get("source") == "ai_draft" and it.get("review") not in ("todo", "ok", "edited", "deleted"):
+            problems.append(f"{where}: review는 todo / ok / edited / deleted 중 하나")
         if it.get("id") in seen:
-            problems.append(f"{it.get('id')}: id 중복")
+            problems.append(f"{where}: id 중복")
         seen.add(it.get("id"))
         if it.get("category") not in cats:
-            problems.append(f"{it.get('id')}: category 오류 {it.get('category')}")
+            problems.append(f"{where}: category 오류 {it.get('category')}")
         if not it.get("text"):
-            problems.append(f"{it.get('id')}: text 없음")
+            problems.append(f"{where}: text 없음")
         if it.get("category") in ("check", "event", "composite") and not it.get("scene"):
-            problems.append(f"{it.get('id')}: scene 필요")
+            problems.append(f"{where}: scene 필요")
         if it.get("category") in ("permission", "save", "last", "composite") and not it.get("expect"):
-            problems.append(f"{it.get('id')}: expect 필요")
+            problems.append(f"{where}: expect 필요")
         try:
             expand(it)
         except Exception as e:  # noqa: BLE001
-            problems.append(f"{it.get('id')}: 장면 계산 실패 {e}")
+            problems.append(f"{where}: 장면 계산 실패 {e}")
     return problems
 
 
-if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "eval_set_desk.jsonl")
-    items = load(path)
-    problems = validate(items)
+NEW_TARGET = {"A": 39, "B": 35}  # 새로 쓸 문항 수 (docs/EVAL_ASSIGNMENT.md)
+COLOR_KO = {"green": "초록", "red": "빨강", "blue": "파랑", "yellow": "노랑", "off": "끄기"}
+
+
+def describe(it):
+    """사람이 읽는 정답: 기대 호출 순서와 검사 결과."""
+    steps = expand(it)
+    if not steps:
+        return "호출 없이 답변"
+    parts = []
+    for s in steps:
+        a = s["arguments"]
+        if s["name"] == "inspect_desk":
+            r = s["result"]
+            parts.append(f"inspect_desk → {r['status']}"
+                         + (f"({r['hold_reason']})" if r["status"] == "hold" else f"({r['verdict']})"))
+        elif s["name"] == "set_led":
+            parts.append(f"LED {COLOR_KO[a['color']]}")
+        elif s["name"] == "set_flag":
+            parts.append("깃발 " + ("올림" if a["up"] else "내림"))
+        elif s["name"] == "send_alert":
+            parts.append(f"알림 {a['level']}")
+        else:
+            parts.append(f"{s['name']}({json.dumps(a, ensure_ascii=False)})" if a else s["name"])
+    return " → ".join(parts)
+
+
+def main():
+    import argparse
     from collections import Counter
-    print(f"{path}: {len(items)}개", dict(Counter(i["category"] for i in items)))
-    print("\n".join(problems) if problems else "형식 문제 없음")
+    p = argparse.ArgumentParser(description="평가셋 형식 확인·검수 현황·정답 미리보기")
+    p.add_argument("path", nargs="?", default=DEFAULT_DIR, help="파일 또는 폴더 (기본: finetune/eval)")
+    p.add_argument("--show", nargs="*", metavar="ID", help="정답 미리보기. ID를 주면 그 문항만, 없으면 전부")
+    args = p.parse_args()
+
+    raw = load_raw(args.path)
+    if args.show is not None:
+        for it in raw:
+            if args.show and it.get("id") not in args.show:
+                continue
+            mark = " [삭제]" if it.get("review") == "deleted" else ""
+            print(f"{it.get('id'):8s} {it.get('category'):10s} {it.get('text')}{mark}\n         정답: {describe(it)}")
+        return
+
+    problems = validate(raw)
+    live = [it for it in raw if it.get("review") != "deleted"]
+    print(f"평가에 쓰는 문항 {len(live)}개 (목표 126)", dict(Counter(i["category"] for i in live)))
+    for f in sorted({i["_file"] for i in raw}):
+        mine = [i for i in raw if i["_file"] == f]
+        review = Counter(i.get("review") for i in mine if i.get("source") == "ai_draft")
+        team = [i for i in mine if i.get("source") == "team"]
+        print(f"\n[{f}]")
+        print(f"  AI 초안 검수: 남음 {review.get('todo', 0)} · 그대로 {review.get('ok', 0)} · "
+              f"고침 {review.get('edited', 0)} · 삭제 {review.get('deleted', 0)}")
+        goal = NEW_TARGET.get(f.replace(".jsonl", ""))
+        print(f"  팀 작성: {len(team)}" + (f"/{goal}개" if goal else "개"), dict(Counter(i["category"] for i in team)))
+    print("\n" + ("\n".join(problems) if problems else "형식 문제 없음"))
+    if problems:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

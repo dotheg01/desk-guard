@@ -114,7 +114,8 @@ def run_item(llm, item, max_steps=8):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--llm", default="http://localhost:8080", help="llama-server 주소 또는 mock")
-    p.add_argument("--data", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval_set_desk.jsonl"))
+    p.add_argument("--data", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval"),
+                   help="평가셋 파일 또는 폴더 (기본: finetune/eval/*.jsonl)")
     p.add_argument("--tag", default="model")
     p.add_argument("--outdir", default="results")
     p.add_argument("--verbose", action="store_true")

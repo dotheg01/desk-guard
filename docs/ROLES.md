@@ -35,7 +35,7 @@ Colab·PC로 집에서 할 수 있는 일이 많고, Jetson은 측정할 때 필
 
 ## 함께
 
-- [ ] **평가셋 검수·작성** (`finetune/eval_set_desk.jsonl`, 자세한 개수는 `docs/EVAL_ASSIGNMENT.md`)
+- [ ] **평가셋 검수·작성** — A는 `finetune/eval/A.jsonl`, B는 `finetune/eval/B.jsonl`만 고친다. 방법: `docs/EVAL_GUIDE.md`
   - A: 초안 검수 24개 (C01–C14, V01–V05, S01–S05) + 새로 39개
   - B: 초안 검수 28개 (P01–P09, M01–M04, L01–L04, N01–N09, O01–O02) + 새로 35개
   - 평가셋을 **확정한 뒤에** 본 학습을 한다

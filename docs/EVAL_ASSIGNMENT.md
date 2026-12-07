@@ -1,6 +1,7 @@
 # 평가셋 작성 분담 (2인)
 
-목표: `finetune/eval_set_desk.jsonl` 126문항. 현재 AI 초안 52문항 → 검수 후 팀원이 74문항 추가.
+목표 126문항. AI 초안 52문항을 검수하고 팀원이 74문항을 추가한다.
+파일은 팀원별로 나뉜다: A → `finetune/eval/A.jsonl`, B → `finetune/eval/B.jsonl`. **작성 방법은 `docs/EVAL_GUIDE.md`**.
 카테고리 비율은 학습 데이터 비율과 맞춘다.
 
 | 카테고리 | 목표 | 초안 | 추가 | 팀원 A | 팀원 B |

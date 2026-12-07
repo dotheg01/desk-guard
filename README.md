@@ -50,7 +50,7 @@ arduino/
   desk_imu_ble/      Nano 33 BLE: IMU Notify
 finetune/
   make_desk_data.py  학습 데이터 생성기
-  eval_set_desk.jsonl 팀이 작성한 평가셋
+  eval/A.jsonl, B.jsonl 평가셋 (팀원별 파일)
   evalset.py         평가셋 → 기대 호출 순서
   eval_desk.py       튜닝 전후·모델별 채점
   Finetune_Colab_desk.ipynb  Colab 학습·GGUF 변환
@@ -71,7 +71,7 @@ python3 scripts/yolo_bench.py build --calib data/calib.yaml   # yolo11n.pt → m
 - 노트북: `finetune/Finetune_Colab_desk.ipynb` (T4 GPU)
 - 데이터: `finetune/make_desk_data.py --n 1500 --seed <학번 끝4>` → `train.jsonl`
   (형식: `{"kind", "messages": [system, user, assistant(tool_calls), tool, ..., 정답 assistant]}`)
-- 평가셋: `finetune/eval_set_desk.jsonl` — 학습 데이터와 같은 문장은 생성기가 자동으로 뺀다
+- 평가셋: `finetune/eval/*.jsonl` (팀원별 파일, 작성법 `docs/EVAL_GUIDE.md`) — 학습 데이터와 같은 문장은 생성기가 자동으로 뺀다
 - 순서: ① 준비 → 모델 선택 → ② 데이터 → ③ 학습 전 채점 → ④ 학습 → ⑤ 학습 후 채점 → ⑥ GGUF(Q8_0) → ⑦ 다운로드
 - Jetson 전송: `scp qwen3-0.6b-desk-Q8_0.gguf hansungai@<JETSON_IP>:~/models/q06desk_s끝4.gguf`
 

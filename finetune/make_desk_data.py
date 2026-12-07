@@ -309,19 +309,16 @@ def norm(s):
 
 
 def load_eval_texts(path):
-    texts = set()
-    if path and os.path.exists(path):
-        for line in open(path, encoding="utf-8"):
-            if line.strip():
-                texts.add(norm(json.loads(line)["text"]))
-    return texts
+    """평가셋 문장 (삭제 표시한 것은 제외). 학습 데이터에서 같은 문장을 뺄 때 쓴다."""
+    from evalset import load
+    return {norm(it["text"]) for it in load(path)} if path and os.path.exists(path) else set()
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--n", type=int, default=1500)
     p.add_argument("--out", default="train.jsonl")
-    p.add_argument("--eval", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval_set_desk.jsonl"))
+    p.add_argument("--eval", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval"))
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--full", action="store_true", help="자르지 않고 대화 전체를 저장 (검수용)")
     args = p.parse_args()

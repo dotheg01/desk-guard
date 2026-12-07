@@ -11,7 +11,7 @@ from evalset import expand, load, validate  # noqa: E402
 
 from desk_agent.tools import TOOL_NAMES  # noqa: E402
 
-EVAL = os.path.join(ROOT, "finetune", "eval_set_desk.jsonl")
+EVAL = os.path.join(ROOT, "finetune", "eval")
 
 
 def oracle_for(item):
@@ -57,3 +57,12 @@ def test_generator_uses_real_tools(tmp_path):
         for m in msgs:
             for c in m.get("tool_calls") or []:
                 assert c["function"]["name"] in TOOL_NAMES
+
+
+def test_deleted_items_are_skipped(tmp_path):
+    from evalset import load, load_raw
+    f = tmp_path / "X.jsonl"
+    f.write_text('{"id": "a", "source": "ai_draft", "review": "deleted", "category": "no_call", "text": "x", "expect": []}\n'
+                 '{"id": "b", "source": "team", "category": "no_call", "text": "y", "expect": []}\n', encoding="utf-8")
+    assert [i["id"] for i in load(str(tmp_path))] == ["b"]
+    assert len(load_raw(str(tmp_path))) == 2
