@@ -40,7 +40,7 @@ E5 발표 10 · E6 보고서·코드 15, 가점 B1 AI 활용 기록 +5 · B2 센
 desk_agent/   tools.py(도구 7개·시스템 프롬프트) executor.py(Guardrails) judge.py(판정·융합·정책표)
               agent.py(이벤트 큐 메인) llm.py(llama-server 호출) mock_llm.py(규칙 기반 기준선) scenario.py
               devices/ uno.py imu_ble.py camera.py notifier.py (각각 Fake 버전 포함)
-arduino/      desk_uno/(RGB·서보·조도·스위치) desk_imu_ble/(IMU Notify)  ← 아직 실물 컴파일 미확인
+arduino/      desk_uno/(RGB·서보·조도·스위치) desk_imu_ble/(IMU Notify)  ← 2026-12-08 실물 업로드·동작 확인
 finetune/     make_desk_data.py + phrases.py(학습 데이터 생성기 v2) eval/(평가셋) evalset.py eval_desk.py
               Finetune_Colab_desk.ipynb
 results/      실행 결과 JSON (Colab 점수 등)
@@ -58,7 +58,6 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 | 규칙 기반 기준선 (MockLLM) | 55.6% (69/124) | `python3 finetune/eval_desk.py --llm mock` |
 | Qwen3 0.6B 튜닝 전 → 후 (Colab 첫 호출, 생성기 v1) | 45.2% → 82.3% (102/124) | `results/colab_qwen3-0.6b_v1_s0_n1500.json` |
 | v1 학습 후 오답 22개 | wrong_tool 11 · wrong_args 5 · unwanted_call 5 · no_call 1 | 허용+재검사 순서, 지난 결과 조회 표현, 잡담·직접 조작에 호출, 물품 인자 |
-
 | Jetson 실측 v1 (2026-12-08) | 첫 호출 82.3% (Colab과 동일) · 전체 대화 70.2% · 문항당 1.91s · 55.4 tok/s · 시나리오 7/7 | `results_jetson_v1.json`, `scenario_v1_jetson.json` (Jetson results/, 커밋 예정) |
 | 기본 yolo11n 책상 시험셋 50장 | conf 0.40 재현율 책 17.8% · 컵 95.1% · 병 77.8% · 사람 18.8% | `results/yolo_eval_base_yolo11n.json` |
 
@@ -85,5 +84,5 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 ## 7. 열린 사항
 
 - 저장소는 Colab 학습 때문에 **임시 public**이다. 학습이 끝나면 이승우가 private으로 되돌린다.
-- 16주차 시연 날짜 미정. Arduino 스케치·BLE·YOLO 코드는 실물 검증 전.
+- 16주차 시연 날짜 미정. 스케치·BLE·MQTT는 실물 확인 완료, YOLO는 우리 데이터로 재학습 필요.
 - 시드는 원래 "학번 끝 4자리" 안내였지만 v1은 0으로 돌렸다. 비교를 위해 v2도 0을 쓴다.
