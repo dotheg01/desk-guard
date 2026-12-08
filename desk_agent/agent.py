@@ -103,14 +103,22 @@ def build(args, cfg):
     """장치 구성. --fake면 전부 가짜, 아니면 옵션별로 실제 장치를 연다."""
     store = StateStore(args.state or cfg.agent.state_path)
     holder = {}
-    imu_monitor = ImuMonitor(cfg.imu, on_shock=lambda e: holder["agent"].on_shock(e))
+
+    def relay(method):
+        """장치 콜백 → 에이전트. 에이전트가 만들어지기 전에 온 이벤트(Uno READY 등)는 무시한다."""
+        def call(*a):
+            agent = holder.get("agent")
+            if agent is not None:
+                getattr(agent, method)(*a)
+        return call
+    imu_monitor = ImuMonitor(cfg.imu, on_shock=relay("on_shock"))
 
     if args.fake or not args.uno:
         from .devices.uno import FakeUno
-        uno = FakeUno(on_event=lambda l: holder["agent"].on_uno_event(l), verbose=args.verbose_devices)
+        uno = FakeUno(on_event=relay("on_uno_event"), verbose=args.verbose_devices)
     else:
         from .devices.uno import Uno
-        uno = Uno(args.uno, on_event=lambda l: holder["agent"].on_uno_event(l))
+        uno = Uno(args.uno, on_event=relay("on_uno_event"))
 
     if args.fake or not args.imu:
         from .devices.imu_ble import FakeImu
@@ -132,7 +140,7 @@ def build(args, cfg):
         notifier = FakeNotifier(verbose=args.verbose_devices)
     else:
         from .devices.notifier import MqttNotifier
-        notifier = MqttNotifier(cfg.mqtt, on_command=lambda t: holder["agent"].on_mqtt_command(t))
+        notifier = MqttNotifier(cfg.mqtt, on_command=relay("on_mqtt_command"))
 
     tools = DeskTools(cfg, store, camera, uno, imu_monitor, notifier)
     llm = mock_llm if args.llm == "mock" else server_llm(args.llm, cfg.agent.max_tokens)

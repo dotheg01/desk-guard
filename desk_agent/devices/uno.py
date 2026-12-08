@@ -78,7 +78,10 @@ class Uno(UnoBase):
                 if not line:
                     continue
                 if line.startswith("BTN ") or line == "READY":
-                    self.on_event(line)
+                    try:
+                        self.on_event(line)
+                    except Exception as e:  # noqa: BLE001 — 콜백 오류로 읽기 스레드가 죽으면 버튼이 안 먹는다
+                        print(f"[uno] 이벤트 처리 오류 {line}: {e!r}")
                 else:
                     self.replies.put(line)
 
