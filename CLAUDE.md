@@ -59,10 +59,21 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 | Qwen3 0.6B 튜닝 전 → 후 (Colab 첫 호출, 생성기 v1) | 45.2% → 82.3% (102/124) | `results/colab_qwen3-0.6b_v1_s0_n1500.json` |
 | v1 학습 후 오답 22개 | wrong_tool 11 · wrong_args 5 · unwanted_call 5 · no_call 1 | 허용+재검사 순서, 지난 결과 조회 표현, 잡담·직접 조작에 호출, 물품 인자 |
 
-v1 GGUF(`qwen3-0.6b-desk-Q8_0.gguf`, 610MB)는 이승우 PC에 있다. 아직 Jetson에서 측정 전.
+| Jetson 실측 v1 (2026-12-08) | 첫 호출 82.3% (Colab과 동일) · 전체 대화 70.2% · 문항당 1.91s · 55.4 tok/s · 시나리오 7/7 | `results_jetson_v1.json`, `scenario_v1_jetson.json` (Jetson results/, 커밋 예정) |
+| 기본 yolo11n 책상 시험셋 50장 | conf 0.40 재현율 책 17.8% · 컵 95.1% · 병 77.8% · 사람 18.8% | `results/yolo_eval_base_yolo11n.json` |
+
+### 2026-12-08 보드 1회차에서 확인한 것
+- 하드웨어 전부 동작: Uno(LED·서보·스위치·CdS, 포트 ACM1), Nano 33 BLE(IMU_REV 2 = BMI270, 16 Hz·손실 0), 카메라, MQTT(인증 broker, state·alert 수신).
+- 조도: 실내 400~800, 가리면 84 → 기준 250/320 유지.
+- 실물 루프 성공(LLM→도구→ACK), Guardrail 차단·HITL 확인 동작. 약점은 인식: 기본 YOLO가 위에서 본 책·종이컵·투명병을 불안정하게 잡음 (카메라도 손으로 들고 찍음).
+- 고친 것: Uno READY 콜백 경합, BLE 재연결(GAP 이름·남은 연결), 충격 이벤트 쿨다운 5초·2초 대기, 카메라 옛 프레임 버리기, 답변 반복 정리, 정책 액션 완료 시 루프 종료.
+- Jetson torch는 PyPI 일반판(CPU, 약 360ms/장). jetson-ai-lab 판은 libcudss 없음 → GPU/TensorRT는 나중에 도커로.
+- YOLO 데이터 263장(손으로 든 카메라, 종이컵·투명병·흰 책) 자동 라벨 완료 → `docs/YOLO_DATA.md`. zip은 이승우 PC.
 
 ## 6. 다음 할 일
 
+0. **[A, 보드] 카메라 고정·시연 물건 확정**(머그컵·색 있는 병·그림 많은 책 후보를 미리보기 점수로 비교) → 고정 구도로 150장 추가 수집
+   → 라벨 → `finetune/YOLO_Finetune_Colab.ipynb` 학습 → 실물 루프 재시험.
 1. **[B] Colab: Qwen3 0.6B + 생성기 v2 학습** (`docs/COLAB_RUN.md`). 결과 JSON을 `results/`에 커밋, GGUF는 Google Drive.
    v1(82.3%)과 비교해 "오답 분석 → 데이터 보강" 효과를 보고서 E2에 쓴다.
 2. [B, 선택] FunctionGemma + v2 학습 → 모델 비교.
