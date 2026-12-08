@@ -114,6 +114,12 @@ def run_agent(llm, messages, tools, executor, max_steps=6, verbose=True):
                       f"{json.dumps(result, ensure_ascii=False)[:200]}")
             messages.append({"role": "tool", "tool_call_id": call.get("id", f"c{step}_{i}"), "name": name,
                              "content": json.dumps(result, ensure_ascii=False)})
+        if getattr(executor, "policy_complete", None) and executor.policy_complete():
+            answer = executor.final_answer()  # 정책 액션을 다 했으면 더 묻지 않고 끝낸다 (Guardrail)
+            if verbose:
+                print("   [종료] 검사 결과에 맞는 액션 완료")
+            messages.append({"role": "assistant", "content": answer})
+            return answer, steps
     return "(도구 호출 횟수 제한에 걸려 중단했습니다)", steps
 
 

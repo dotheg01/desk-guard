@@ -202,6 +202,27 @@ class DeskTools:
         message = message.strip()[: self.cfg.agent.alert_max_chars]
         return self.notifier.alert(level, message) if self.notifier else {"error": "알림 장치 없음"}
 
+    # ---------------- 정책 완료 시 종료 ----------------
+    def policy_complete(self):
+        """이번 요청의 검사 결과에 맞는 LED·깃발·알림을 모두 실행했으면 True.
+        실물 시험에서 모델이 알림 뒤에 요청하지 않은 허용 설정·재검사를 이어 불러 단계 제한에 걸렸다
+        (16:28, 4번째 send_alert 뒤 set_move_permission → inspect_desk). 이 시점에서 루프를 끝낸다."""
+        insp, exp = self.ctx["inspection"], self.ctx["expected"]
+        if not insp or insp.get("status") != "ok" or not exp or not self.ctx["calls"]:
+            return False
+        if self.ctx["calls"][-1]["name"] not in ("set_led", "set_flag", "send_alert"):
+            return False
+        return not self.missing_actions()
+
+    def final_answer(self):
+        """정책 완료로 끝낼 때의 답변 (학습 데이터의 최종 답변과 같은 문장 틀)."""
+        from .report import describe_actions, describe_inspection
+        ok = [c for c in self.ctx["calls"] if not c["blocked"]]
+        last = lambda n, k: next((c["arguments"].get(k) for c in reversed(ok) if c["name"] == n), None)  # noqa: E731
+        acts = describe_actions(led=last("set_led", "color"), flag=last("set_flag", "up"),
+                                alert=last("send_alert", "level"))
+        return " ".join(x for x in (describe_inspection(self.ctx["inspection"]), acts) if x)
+
     # ---------------- 요청 끝: 빠진 액션 확인 ----------------
     def missing_actions(self):
         """정책상 해야 했는데 LLM이 하지 않은 액션 (평가·로그용, 자동으로 대신 실행하지 않는다)."""
