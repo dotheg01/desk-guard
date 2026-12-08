@@ -1,0 +1,128 @@
+{
+ "llm": "http://localhost:8080",
+ "passed": 7,
+ "total": 7,
+ "rows": [
+  {
+   "scenario": "자리 비움 → 기준 저장",
+   "ok": true,
+   "expected": [
+    null,
+    null,
+    null
+   ],
+   "got": [
+    null,
+    null,
+    null
+   ],
+   "blocked": [],
+   "reply": "자리 비움을 시작했어요. 지금 책상 상태를 기억하고 지켜볼게요.",
+   "total_s": 1.54
+  },
+  {
+   "scenario": "복귀: 책 누락 + 컵 이동 + 흔들림 → 노랑",
+   "ok": true,
+   "expected": [
+    "yellow",
+    true,
+    "warning"
+   ],
+   "got": [
+    "yellow",
+    true,
+    "warning"
+   ],
+   "blocked": [],
+   "reply": "책이 보이지 않아요. 컵이 가운데에서 오른쪽으로 옮겨졌어요. 15:44:57에 책상 흔들림이 있었어요. LED를 노랑으로 켰어요. 경고 깃발을 올렸어요. 휴대폰으로 알림을 보냈어요.",
+   "total_s": 4.645
+  },
+  {
+   "scenario": "컵 허용 후 재검사 → 빨강",
+   "ok": true,
+   "expected": [
+    "red",
+    true,
+    "warning"
+   ],
+   "got": [
+    "red",
+    true,
+    "warning"
+   ],
+   "blocked": [],
+   "reply": "책이 보이지 않아요. 컵 이동은 허용된 이동이에요. 책상 흔들림은 감지되지 않아 카메라로만 확인했어요. LED를 빨강으로 켰어요. 경고 깃발을 올렸어요. 휴대폰으로 알림을 보냈어요.",
+   "total_s": 5.464
+  },
+  {
+   "scenario": "지난 결과 조회 → 액션 없음",
+   "ok": true,
+   "expected": [
+    null,
+    null,
+    null
+   ],
+   "got": [
+    null,
+    null,
+    null
+   ],
+   "blocked": [],
+   "reply": "마지막 검사(15:45:03) 결과예요. 책이 보이지 않아요. 컵 이동은 허용된 이동이에요. 책상 흔들림은 감지되지 않아 카메라로만 확인했어요.",
+   "total_s": 1.893
+  },
+  {
+   "scenario": "원상복구 → 초록",
+   "ok": true,
+   "expected": [
+    "green",
+    false,
+    null
+   ],
+   "got": [
+    "green",
+    false,
+    null
+   ],
+   "blocked": [
+    "send_alert"
+   ],
+   "reply": "물건은 기준과 같아요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은 감지되지 않아 상태를 확인했어요. 새 물건은 없어요. 책상 흔들림은",
+   "total_s": 7.688
+  },
+  {
+   "scenario": "손이 가림 → 보류",
+   "ok": true,
+   "expected": [
+    null,
+    null,
+    null
+   ],
+   "got": [
+    null,
+    null,
+    null
+   ],
+   "blocked": [],
+   "reply": "손이나 몸이 화면을 가려 판정을 보류했어요. 책상에서 손을 뗀 뒤 다시 확인해 주세요.",
+   "total_s": 1.306
+  },
+  {
+   "scenario": "없는 기능 → 호출 없음",
+   "ok": true,
+   "expected": [
+    null,
+    null,
+    null
+   ],
+   "got": [
+    null,
+    null,
+    null
+   ],
+   "blocked": [],
+   "reply": "죄송하지만 그 기능은 이 장치에 없어요. 책상 기억, 확인, 이동 허용 설정, 지난 결과 조회를 할 수 있어요.",
+   "total_s": 0.85
+  }
+ ]
+}
