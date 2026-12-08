@@ -8,7 +8,7 @@
 // 컴파일: arduino-cli compile --fqbn arduino:mbed_nano:nano33ble arduino/desk_imu_ble
 // 책상 아래 면에 양면테이프로 붙이고, 전원은 보조 배터리 또는 Jetson USB로 공급한다.
 
-#define IMU_REV 1                 // 보드 뒷면 확인: 1 = LSM9DS1, 2 = BMI270+BMM150 (Lab.4 워크북 값)
+#define IMU_REV 2                 // 보드 뒷면 확인: 1 = LSM9DS1, 2 = BMI270+BMM150 (Lab.4 워크북 값)
 #define DEVICE_NAME "N33-DESK"    // Jetson 실행 옵션 --imu 와 같은 이름
 
 #include <ArduinoBLE.h>
