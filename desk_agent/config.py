@@ -36,6 +36,8 @@ class ImuConfig:
     touch_on_g: float = 0.08         # |a| - 1g 편차가 이보다 크면 '건드림' 시작
     touch_off_g: float = 0.03        # 이보다 작아지면 '건드림' 끝 (히스테리시스)
     shock_g: float = 0.50            # 이보다 크면 '큰 충격' → 즉시 검사 이벤트
+    shock_cooldown_s: float = 30.0   # 큰 충격 이벤트는 이 간격 안에 한 번만 (연속 두드림에 검사가 줄줄이 쌓이지 않게)
+    shock_settle_s: float = 2.0      # 충격 직후엔 카메라도 흔들려 '검출 불안정'이 나오므로 잠깐 기다렸다 검사
     min_gap_s: float = 1.0           # 이벤트 사이 최소 간격 (같은 흔들림 중복 방지)
     stale_s: float = 3.0             # 마지막 패킷이 이보다 오래되면 IMU 사용 불가
 

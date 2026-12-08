@@ -58,8 +58,14 @@ class Agent:
             self.inbox.put(("event", EVENT_AWAY, False))  # save_baseline 성공 시 mode=away
 
     def on_shock(self, event):
-        if self.tools.store["mode"] == "away":
-            self.inbox.put(("event", EVENT_SHOCK.format(peak=event["peak_g"]), True))
+        if self.tools.store["mode"] != "away":
+            return
+        now = time.time()
+        if now - getattr(self, "_last_shock", 0.0) < self.cfg.imu.shock_cooldown_s:
+            return  # 실물 시험에서 두드릴 때마다 검사가 4번 연속 쌓였음 → 쿨다운
+        self._last_shock = now
+        text = EVENT_SHOCK.format(peak=event["peak_g"])
+        threading.Timer(self.cfg.imu.shock_settle_s, lambda: self.inbox.put(("event", text, True))).start()
 
     def on_mqtt_command(self, text):
         self.inbox.put(("mqtt", text, False))
