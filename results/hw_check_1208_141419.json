@@ -1,0 +1,30 @@
+{
+ "time": "2026-12-08 14:14:08",
+ "checks": {
+  "camera": {
+   "ok": true,
+   "width": 640,
+   "timing": {
+    "capture_ms": 1909.1,
+    "infer_ms": [
+     446.9,
+     359.9,
+     361.3,
+     361.3,
+     375.7
+    ]
+   },
+   "observed": {
+    "items": {},
+    "absent": [
+     "book",
+     "cup",
+     "bottle"
+    ],
+    "unstable": [],
+    "person": true
+   },
+   "image": "results/camera_zones_141419.jpg"
+  }
+ }
+}
