@@ -66,3 +66,12 @@ def test_deleted_items_are_skipped(tmp_path):
                  '{"id": "b", "source": "team", "category": "no_call", "text": "y", "expect": []}\n', encoding="utf-8")
     assert [i["id"] for i in load(str(tmp_path))] == ["b"]
     assert len(load_raw(str(tmp_path))) == 2
+
+
+def test_item_words_unambiguous():
+    from make_desk_data import ITEM_WORDS, UNKNOWN_ITEMS, ZONE_WORDS
+    words = [w for ws in ITEM_WORDS.values() for w in ws]
+    assert len(words) == len(set(words))
+    assert not set(words) & set(UNKNOWN_ITEMS)
+    zones = [z for zs in ZONE_WORDS.values() for z in zs]
+    assert len(zones) == len(set(zones))
