@@ -15,11 +15,15 @@ from ..judge import Detection
 
 
 class YoloCamera:
-    def __init__(self, model_path="yolo11n.pt", device=0, imgsz=640, warmup=3):
+    def __init__(self, model_path="yolo11n.pt", device=0, imgsz=640, warmup=3,
+                 save_path="results/inspect_latest.jpg", zone_bounds=(1 / 3, 2 / 3)):
         import cv2
         from ultralytics import YOLO
         self.cv2 = cv2
         self.cap = cv2.VideoCapture(device)
+        self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        self.save_path = save_path      # 검사할 때마다 마지막 프레임을 상자·구역선과 함께 저장 (VS Code에서 열어 확인)
+        self.zone_bounds = zone_bounds
         self.model = YOLO(model_path, task="detect")
         self.imgsz = imgsz
         self.names = self.model.names
@@ -30,6 +34,9 @@ class YoloCamera:
     def capture(self, n):
         frames, infer_ms, width = [], [], None
         t0 = time.perf_counter()
+        for _ in range(5):  # 쉬는 동안 쌓인 옛 프레임을 버린다 (안 버리면 물건을 치우기 전 화면으로 판정)
+            self.cap.grab()
+        res = None
         for _ in range(n):
             ok, frame = self.cap.read()
             if not ok:
@@ -43,7 +50,22 @@ class YoloCamera:
                 dets.append(Detection(self.names[int(cls)], float(conf), tuple(box)))
             frames.append(dets)
         total = (time.perf_counter() - t0) * 1000
+        if self.save_path and res is not None:
+            self._save(res)
         return frames, width, True, {"capture_ms": round(total, 1), "infer_ms": [round(x, 1) for x in infer_ms]}
+
+    def _save(self, res):
+        import os
+        try:
+            img = res.plot()
+            h, w = img.shape[:2]
+            for b in self.zone_bounds:
+                self.cv2.line(img, (int(b * w), 0), (int(b * w), h), (0, 255, 255), 2)
+            self.cv2.putText(img, time.strftime("%H:%M:%S"), (8, h - 10), self.cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+            os.makedirs(os.path.dirname(self.save_path) or ".", exist_ok=True)
+            self.cv2.imwrite(self.save_path, img)
+        except Exception:  # noqa: BLE001 — 저장 실패가 판정을 막으면 안 된다
+            pass
 
     def snapshot(self, path):
         ok, frame = self.cap.read()

@@ -125,7 +125,7 @@ def build(args, cfg):
         camera = FakeCamera()
     else:
         from .devices.camera import YoloCamera
-        camera = YoloCamera(args.model, device=args.camera)
+        camera = YoloCamera(args.model, device=args.camera, zone_bounds=cfg.vision.zone_bounds)
 
     if args.fake or args.no_mqtt:
         from .devices.notifier import FakeNotifier
