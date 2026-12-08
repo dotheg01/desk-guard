@@ -92,3 +92,61 @@ def deny_text(word):
 
 def then_check():
     return random.choice(THEN) + random.choice(THEN_CHECK)
+
+
+# ---------------- v2 보강 (Qwen3 0.6B 1차 학습 오류 분석 후 추가, 2026-12-08) ----------------
+# 1차 학습 후 틀린 유형: 허용+재검사 순서, 지난 결과 조회 표현, 잡담·직접 조작 요청에 호출, 끄기 표현.
+# 평가셋 문장을 베끼지 않고 일반적인 조합 패턴만 늘린다.
+LAST_WHEN = ["아까", "방금", "좀 전에", "전에", "마지막에", "지난번에", "아까 전에"]
+LAST_WHAT = ["결과", "검사 결과", "판정", "말한 거", "뭐라고 했는지", "뭐가 바뀌었다고 했는지", "뭐가 없었다고 했는지"]
+LAST_VERB = ["다시 말해 줘", "알려 줘", "뭐였지?", "기억이 안 나", "까먹었는데 다시 알려줘", "요약해 줘", "한 번 더 말해줄래?"]
+LAST_EN = ["what did you say before?", "repeat the last result", "what was the last check?", "tell me the previous result"]
+CHAT = ["오케이 알겠어", "확인했어 고마워", "응 봤어", "알았어", "너 누가 만들었어?", "이 장치 이름이 뭐야?",
+        "배터리 얼마나 남았어?", "책상 정리 팁 알려줘", "오늘 기분 어때?", "됐어 이제", "ㅇㅇ 알겠어", "좋아 잘했어",
+        "확인 끝", "ok thanks"]
+COLOR_WORDS = ["빨간색", "노란색", "파란색", "초록색", "보라색", "흰색", "빨갛게", "노랗게", "파랗게"]
+COLOR_VERB = ["바꿔 봐", "켜 줘", "해 줘", "바꿔 줄래?", "해 봐"]
+FLAG_UP = ["깃발 올려", "깃발 세워 봐", "깃발 들어 봐", "경고 깃발 한번 올려 봐", "깃발 좀 올려줄래?"]
+ALERT_ASK = ["알림 보내 봐", "휴대폰에 알림 쏴 줘", "경고 메시지 보내 줘", "폰으로 알림 하나 보내"]
+OFF_LED = (["LED", "불빛", "조명", "라이트", "책상 불"], ["꺼 줘", "끄자", "좀 꺼줄래?", "거슬리는데 꺼", "이제 꺼도 돼"])
+OFF_FLAG = (["깃발", "경고 깃발", "플래그"], ["내려 줘", "내리자", "이제 내려도 돼", "내려 놔", "좀 내려줄래?"])
+PERM_SOFT = ["{i}{eun} 신경 쓰지 말고", "{i}{eun} 상관없으니까", "{i}{eun} 괜찮으니까", "{i}{eun} 옮겨도 되니까",
+             "{i} 이동은 빼고"]
+DENY_SOFT = ["이제 {i} 옮기면 안 되니까", "{i}{eun} 다시 감시하고", "{i} 허용은 취소하고"]
+
+
+def last_text():
+    if random.random() < 0.12:
+        return random.choice(LAST_EN)
+    if random.random() < 0.3:
+        return random.choice(LAST)
+    return f"{random.choice(LAST_WHEN)} {random.choice(LAST_WHAT)} {random.choice(LAST_VERB)}"
+
+
+def forbidden_manual_text():
+    r = random.random()
+    if r < 0.5:
+        c = random.choice(COLOR_WORDS)
+        v = random.choice(COLOR_VERB).replace("으로 ", "")
+        v = "해 줘" if v == "해 줘" or v.startswith("으로") else v
+        return f"LED {c} {v}" if c.endswith("게") else f"LED {c}으로 {v}"
+    if r < 0.8:
+        return random.choice(FLAG_UP)
+    return random.choice(ALERT_ASK)
+
+
+def off_text(name):
+    objs, verbs = OFF_LED if name == "set_led" else OFF_FLAG
+    return f"{random.choice(objs)} {random.choice(verbs)}"
+
+
+def composite_text(word, allowed, perm_text):
+    """허용(또는 취소) + 재검사. 말하는 순서가 달라도 정책 호출이 먼저다."""
+    r = random.random()
+    if not allowed:
+        return random.choice(DENY_SOFT).format(i=word, eun=eun(word)) + " " + random.choice(THEN_CHECK)
+    if r < 0.4:
+        return perm_text + then_check()
+    if r < 0.75:
+        return random.choice(PERM_SOFT).format(i=word, eun=eun(word)) + " " + random.choice(THEN_CHECK)
+    return random.choice(THEN_CHECK) + random.choice([". ", ", "]) + perm_text  # 검사 요청을 먼저 말하는 경우

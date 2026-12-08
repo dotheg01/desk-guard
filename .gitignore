@@ -3,7 +3,6 @@ __pycache__/
 .pytest_cache/
 state/
 logs/*.jsonl
-results/*.json
 *.gguf
 *.engine
 *.onnx

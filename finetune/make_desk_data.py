@@ -28,8 +28,9 @@ from desk_agent.config import ITEMS, ZONES  # noqa: E402
 from desk_agent.judge import expected_actions, judge  # noqa: E402
 from desk_agent.report import describe_actions, describe_inspection, item_ko, josa, short_alert  # noqa: E402
 from desk_agent.tools import SYSTEM_PROMPT  # noqa: E402
-from phrases import (COLOR_Q, FORBIDDEN_MANUAL, GREETINGS, LAST, MANUAL_OFF, UNSUPPORTED,  # noqa: E402
-                     allow_text, allow_zone_text, check_text, deny_text, eun, ro, save_text, then_check)
+from phrases import (CHAT, COLOR_Q, GREETINGS, UNSUPPORTED,  # noqa: E402
+                     allow_text, allow_zone_text, check_text, composite_text, deny_text, eun, forbidden_manual_text,
+                     last_text, off_text, ro, save_text, then_check)
 
 # ---------------- 말투 재료 (finetune/phrases.py) ----------------
 ITEM_WORDS = {
@@ -39,13 +40,15 @@ ITEM_WORDS = {
 }
 ZONE_WORDS = {"left": ["왼쪽", "좌측", "왼편"], "center": ["가운데", "중앙", "한가운데"],
               "right": ["오른쪽", "우측", "오른편"]}
-UNKNOWN_ITEMS = ["의자", "노트북", "키보드", "마우스", "휴대폰", "필통", "모니터", "안경", "지갑", "이어폰"]
+UNKNOWN_ITEMS = ["의자", "노트북", "키보드", "마우스", "휴대폰", "필통", "모니터", "안경", "지갑", "이어폰",
+                 "가방", "시계", "펜", "리모컨", "휴지", "스탠드", "거울", "보조배터리"]
 
 COLOR_REPLY = ("초록은 변화 없음, 파랑은 물건 이동만, 빨강은 물건이 보이지 않음, 노랑은 누락과 이동이 함께 있다는 뜻이에요. "
                "허용되지 않은 변화가 있으면 경고 깃발이 올라가요.")
 UNSUP_REPLY = "죄송하지만 그 기능은 이 장치에 없어요. 책상 기억, 확인, 이동 허용 설정, 지난 결과 조회를 할 수 있어요."
 MANUAL_REPLY = ("LED 색·깃발 올리기·알림은 책상 검사 결과에 따라서만 바뀌어요. 책상 확인을 요청해 주세요. "
                 "LED 끄기나 깃발 내리기는 바로 할 수 있어요.")
+CHAT_REPLY = "네, 알겠어요. 필요하면 책상 확인이나 이동 허용을 말씀해 주세요."
 GREET_REPLY = "안녕하세요! 책상 상태를 기억하고, 물건이 사라지거나 옮겨졌는지 확인해 LED·깃발·알림으로 알려 드려요."
 
 
@@ -216,9 +219,17 @@ def conv_permission():
 
 
 def conv_composite():
-    text, args = perm_args()
-    text = f"{text}{then_check()}"
-    perms = {args["item"]: args.get("zones", "any")}
+    if random.random() < 0.2:  # 허용 취소 + 재검사
+        item = random.choice(ITEMS)
+        args = {"item": item, "allowed": False}
+        text = composite_text(random.choice(ITEM_WORDS[item]), False, "")
+        perms = {}
+    else:
+        perm_text, args = perm_args()
+        text = composite_text(random.choice(ITEM_WORDS[args["item"]]), True, perm_text)
+        perms = {args["item"]: args.get("zones", "any")}
+        if "zones" in args and not text.startswith(perm_text) and not text.endswith(perm_text):
+            text = perm_text + then_check()  # 구역 지정은 원문 그대로 써야 인자와 맞는다
     want = random.choice(["no_change", "moved_only", "missing_only", "missing_and_moved"])
     res, _ = random_inspection(want, permissions=perms)
     return [user(text), call("set_move_permission", **args), tool("set_move_permission", perm_result(args)),
@@ -262,7 +273,7 @@ def conv_event():
 
 
 def conv_last():
-    msgs = [user(random.choice(LAST)), call("get_last_inspection")]
+    msgs = [user(last_text()), call("get_last_inspection")]
     if random.random() < 0.15:
         return msgs + [tool("get_last_inspection", {"error": "아직 검사 기록이 없음"}),
                        say("아직 검사한 기록이 없어요. 책상 확인을 먼저 요청해 주세요.")]
@@ -272,27 +283,30 @@ def conv_last():
 
 def conv_no_tool():
     r = random.random()
-    if r < 0.3:
+    if r < 0.22:
         return [user(random.choice(COLOR_Q)), say(COLOR_REPLY)]
-    if r < 0.65:
+    if r < 0.47:
         return [user(random.choice(UNSUPPORTED)), say(UNSUP_REPLY)]
-    if r < 0.85:  # LED 색·깃발 올리기·알림을 직접 시키는 말: 검사 결과로만 바뀐다고 설명
-        return [user(random.choice(FORBIDDEN_MANUAL)), say(MANUAL_REPLY)]
+    if r < 0.72:  # LED 색·깃발 올리기·알림을 직접 시키는 말: 검사 결과로만 바뀐다고 설명
+        return [user(forbidden_manual_text()), say(MANUAL_REPLY)]
+    if r < 0.9:  # 맞장구·잡담: 호출 없이 짧게
+        return [user(random.choice(CHAT)), say(CHAT_REPLY)]
     return [user(random.choice(GREETINGS)), say(GREET_REPLY)]
 
 
 def conv_manual_off():
     """끄기·내리기는 안전한 동작이라 검사 없이 바로 실행한다."""
-    name = random.choice(list(MANUAL_OFF))
+    name = random.choice(["set_led", "set_flag"])
     args = {"color": "off"} if name == "set_led" else {"up": False}
     reply = {"ok": True, "reply": f"ACK {random.randint(1, 999)} " + ("LED off" if name == "set_led" else "SERVO 10"),
              "rtt_ms": round(random.uniform(3, 15), 1), "attempts": 1}
     done = "LED를 껐어요." if name == "set_led" else "경고 깃발을 내렸어요."
-    return [user(random.choice(MANUAL_OFF[name])), call(name, **args), tool(name, reply), say(done)]
+    return [user(off_text(name)), call(name, **args), tool(name, reply), say(done)]
 
 
-GENERATORS = [(conv_check, 0.29), (conv_permission, 0.15), (conv_no_tool, 0.15), (conv_event, 0.12),
-              (conv_save, 0.10), (conv_composite, 0.10), (conv_last, 0.07), (conv_manual_off, 0.02)]
+# v2 비율 (1차 학습 오류 분석 후 composite·last·no_tool·manual_off를 늘림)
+GENERATORS = [(conv_check, 0.24), (conv_permission, 0.15), (conv_no_tool, 0.16), (conv_event, 0.11),
+              (conv_save, 0.09), (conv_composite, 0.13), (conv_last, 0.09), (conv_manual_off, 0.03)]
 
 
 def cut(msgs):

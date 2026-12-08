@@ -1,0 +1,17 @@
+{
+ "model": "qwen3-0.6b",
+ "run_tag": "v1",
+ "seed": 0,
+ "data_n": 1500,
+ "epochs": 2,
+ "batch": 1,
+ "accum": 16,
+ "lr": 0.0002,
+ "gpu": "Tesla T4",
+ "n_eval": 124,
+ "before_acc": 0.4516,
+ "after_acc": 0.8226,
+ "before_counts": {"ok": 56, "no_call": 47, "wrong_tool": 14, "unwanted_call": 5, "wrong_args": 2},
+ "after_counts": {"ok": 102, "wrong_tool": 11, "wrong_args": 5, "unwanted_call": 5, "no_call": 1},
+ "note": "1차 학습(2026-12-08, 이승우 Colab). 문항별 결과 파일 저장 기능 추가 전이라 요약만 화면에서 옮겨 적음. 데이터 생성기 v1 = 커밋 fc45f88"
+}
