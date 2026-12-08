@@ -3,12 +3,15 @@
 화면에 구역 경계선(노란 선)과 유예 폭(옅은 띠), YOLO 검출 상자를 계속 그린다.
 YOLO는 별도 스레드에서 돌아서 CPU 추론이 느려도 영상은 끊기지 않는다 (상자는 조금 늦게 따라온다).
 
-실행:  python3 scripts/camera_preview.py            (기본: 카메라 0, conf 0.25)
+실행:  python3 scripts/camera_preview.py            (Jetson 모니터에 창, 기본: 카메라 0, conf 0.25)
+       python3 scripts/camera_preview.py --web      (화면 없는 SSH·VS Code 원격: 브라우저로 http://<Jetson IP>:8080)
        python3 scripts/camera_preview.py --camera 1 --conf 0.10
-키:    q 종료 · y YOLO 켜기/끄기 · + / - conf 0.05씩 조절 · s 현재 화면 저장(results/preview_*.jpg)
+키(창): q 종료 · y YOLO 켜기/끄기 · + / - conf 0.05씩 조절 · s 현재 화면 저장(results/preview_*.jpg)
+웹:    http://.../ 영상 · /save 화면 저장 · /conf?v=0.3 기준 바꾸기 · /yolo YOLO 켜기/끄기
 """
 import argparse
 import os
+import socket
 import sys
 import threading
 import time
@@ -79,12 +82,80 @@ def draw_boxes(frame, boxes):
         cv2.circle(frame, (cx, (y1 + y2) // 2), 4, color, -1)
 
 
+def serve_web(port, get_jpeg, on_save, det):
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from urllib.parse import parse_qs, urlparse
+
+    page = (b"<html><body style='background:#222;color:#eee;font-family:sans-serif'>"
+            b"<img src='/stream' style='max-width:100%'><p>"
+            b"<a style='color:#9cf' href='/save' target='r'>[save]</a> "
+            b"<a style='color:#9cf' href='/yolo' target='r'>[yolo on/off]</a> "
+            b"conf: " + b" ".join(f"<a style='color:#9cf' href='/conf?v={v}' target='r'>{v}</a>".encode()
+                                    for v in (0.1, 0.2, 0.25, 0.3, 0.4, 0.5)) +
+            b"</p><iframe name='r' style='width:100%;height:60px;border:0;color:#eee'></iframe></body></html>")
+
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def _text(self, msg):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/plain; charset=utf-8")
+            self.end_headers()
+            self.wfile.write(msg.encode())
+
+        def do_GET(self):
+            u = urlparse(self.path)
+            if u.path == "/":
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                self.wfile.write(page)
+            elif u.path == "/stream":
+                self.send_response(200)
+                self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=f")
+                self.end_headers()
+                try:
+                    while True:
+                        jpg = get_jpeg()
+                        if jpg:
+                            self.wfile.write(b"--f\r\nContent-Type: image/jpeg\r\n\r\n" + jpg + b"\r\n")
+                        time.sleep(0.05)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+            elif u.path == "/save":
+                self._text(on_save())
+            elif u.path == "/yolo" and det:
+                det.enabled = not det.enabled
+                det.boxes = []
+                self._text(f"YOLO {'on' if det.enabled else 'off'}")
+            elif u.path == "/conf" and det:
+                det.conf = float(parse_qs(u.query).get("v", [det.conf])[0])
+                self._text(f"conf >= {det.conf:.2f}")
+            else:
+                self.send_error(404)
+
+    srv = ThreadingHTTPServer(("0.0.0.0", port), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ip = s.getsockname()[0]
+        s.close()
+    except OSError:
+        ip = "<Jetson IP>"
+    print(f"브라우저로 열기: http://{ip}:{port}   (VS Code 원격이면 http://localhost:{port} 도 됨)  · 종료 Ctrl+C")
+    return srv
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--camera", type=int, default=0)
     p.add_argument("--model", default="yolo11n.pt")
     p.add_argument("--conf", type=float, default=0.25)
     p.add_argument("--no-yolo", action="store_true")
+    p.add_argument("--web", action="store_true", help="창 대신 브라우저로 보기 (화면 없는 원격 접속용)")
+    p.add_argument("--port", type=int, default=8080)
     a = p.parse_args()
 
     cap = cv2.VideoCapture(a.camera)
@@ -96,10 +167,40 @@ def main():
         det.conf = a.conf
         det.start()
     os.makedirs("results", exist_ok=True)
-    print("q 종료 · y YOLO 켜기/끄기 · +/- conf 조절 · s 화면 저장")
+    latest = {"view": None}
+
+    def save():
+        if latest["view"] is None:
+            return "아직 화면 없음"
+        path = f"results/preview_{time.strftime('%H%M%S')}.jpg"
+        cv2.imwrite(path, latest["view"])
+        msg = f"저장: {path} {[(n, round(c, 2)) for n, c, _ in (det.boxes if det else [])]}"
+        print(msg)
+        return msg
+
+    def jpeg():
+        v = latest["view"]
+        return cv2.imencode(".jpg", v, [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes() if v is not None else None
+
+    if a.web:
+        serve_web(a.port, jpeg, save, det)
+    else:
+        print("q 종료 · y YOLO 켜기/끄기 · +/- conf 조절 · s 화면 저장")
     print(f"초록 = 대상 물품이고 실제 판정 기준(conf {CFG.vision.conf_threshold}) 이상, 주황 = 대상이지만 기준 미만, 회색 = 다른 물체")
 
     t_last, fps = time.time(), 0.0
+    try:
+        loop(a, cap, det, latest, save, t_last, fps)
+    except KeyboardInterrupt:
+        pass
+    if det:
+        det.running = False
+    cap.release()
+    if not a.web:
+        cv2.destroyAllWindows()
+
+
+def loop(a, cap, det, latest, save, t_last, fps):
     while True:
         ok, frame = cap.read()
         if not ok:
@@ -119,15 +220,17 @@ def main():
         if det:
             info += f"  YOLO {'on' if det.enabled else 'off'} conf>={det.conf:.2f} {det.infer_ms:.0f} ms"
         cv2.putText(view, info, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+        latest["view"] = view
+        if a.web:
+            time.sleep(0.01)
+            continue
         cv2.imshow("desk-guard camera preview", view)
 
         key = cv2.waitKey(1) & 0xFF
         if key == ord("q"):
             break
         if key == ord("s"):
-            path = f"results/preview_{time.strftime('%H%M%S')}.jpg"
-            cv2.imwrite(path, view)
-            print("저장:", path, [(n, round(c, 2)) for n, c, _ in (det.boxes if det else [])])
+            save()
         if det and key == ord("y"):
             det.enabled = not det.enabled
             det.boxes = []
@@ -135,11 +238,6 @@ def main():
             det.conf = min(0.95, det.conf + 0.05)
         if det and key in (ord("-"), ord("_")):
             det.conf = max(0.05, det.conf - 0.05)
-
-    if det:
-        det.running = False
-    cap.release()
-    cv2.destroyAllWindows()
 
 
 if __name__ == "__main__":
