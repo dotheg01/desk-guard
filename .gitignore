@@ -12,3 +12,6 @@ train*.jsonl
 val*.jsonl
 .venv/
 .DS_Store
+
+# YOLO 학습용 사진 (용량 큼, Google Drive로 공유)
+dataset/

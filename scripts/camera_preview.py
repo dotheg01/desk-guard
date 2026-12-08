@@ -7,6 +7,8 @@ YOLO는 별도 스레드에서 돌아서 CPU 추론이 느려도 영상은 끊�
        python3 scripts/camera_preview.py --web      (화면 없는 SSH·VS Code 원격: 브라우저로 http://<Jetson IP>:8080)
        python3 scripts/camera_preview.py --camera 1 --conf 0.10
 키(창): q 종료 · y YOLO 켜기/끄기 · + / - conf 0.05씩 조절 · s 현재 화면 저장(results/preview_*.jpg)
+데이터 수집: --collect dataset/raw 를 붙이면 [snap] 버튼(창에서는 c 키)이 상자·선 없는 원본 프레임을 저장한다.
+       --auto 2 를 붙이면 2초마다 자동 저장 (물건을 옮기며 찍을 때).
 웹:    http://.../ 영상 · /save 화면 저장 · /conf?v=0.3 기준 바꾸기 · /yolo YOLO 켜기/끄기
 """
 import argparse
@@ -82,7 +84,7 @@ def draw_boxes(frame, boxes):
         cv2.circle(frame, (cx, (y1 + y2) // 2), 4, color, -1)
 
 
-def serve_web(port, get_jpeg, on_save, det):
+def serve_web(port, get_jpeg, on_save, det, on_snap=lambda: "--collect 없이 실행됨"):
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
     from urllib.parse import parse_qs, urlparse
 
@@ -90,6 +92,7 @@ def serve_web(port, get_jpeg, on_save, det):
             b"<img src='/stream' style='max-width:100%'><p>"
             b"<a style='color:#9cf' href='/save' target='r'>[save]</a> "
             b"<a style='color:#9cf' href='/yolo' target='r'>[yolo on/off]</a> "
+            b"<a style='color:#fc6' href='/snap' target='r'>[snap raw]</a> "
             b"conf: " + b" ".join(f"<a style='color:#9cf' href='/conf?v={v}' target='r'>{v}</a>".encode()
                                     for v in (0.1, 0.2, 0.25, 0.3, 0.4, 0.5)) +
             b"</p><iframe name='r' style='width:100%;height:60px;border:0;color:#eee'></iframe></body></html>")
@@ -123,6 +126,8 @@ def serve_web(port, get_jpeg, on_save, det):
                         time.sleep(0.05)
                 except (BrokenPipeError, ConnectionResetError):
                     pass
+            elif u.path == "/snap":
+                self._text(on_snap())
             elif u.path == "/save":
                 self._text(on_save())
             elif u.path == "/yolo" and det:
@@ -156,6 +161,8 @@ def main():
     p.add_argument("--no-yolo", action="store_true")
     p.add_argument("--web", action="store_true", help="창 대신 브라우저로 보기 (화면 없는 원격 접속용)")
     p.add_argument("--port", type=int, default=8080)
+    p.add_argument("--collect", default=None, help="원본 프레임 저장 폴더 (YOLO 학습 데이터 수집)")
+    p.add_argument("--auto", type=float, default=0, help="--collect와 함께: N초마다 자동 저장")
     a = p.parse_args()
 
     cap = cv2.VideoCapture(a.camera)
@@ -167,7 +174,23 @@ def main():
         det.conf = a.conf
         det.start()
     os.makedirs("results", exist_ok=True)
-    latest = {"view": None}
+    latest = {"view": None, "raw": None, "n": 0, "last_snap": time.time()}
+    if a.collect:
+        os.makedirs(a.collect, exist_ok=True)
+        latest["n"] = len([f for f in os.listdir(a.collect) if f.endswith(".jpg")])
+
+    def snap():
+        if not a.collect:
+            return "--collect 폴더 없이 실행됨"
+        if latest["raw"] is None:
+            return "아직 화면 없음"
+        latest["n"] += 1
+        path = os.path.join(a.collect, f"desk_{time.strftime('%m%d_%H%M%S')}_{latest['n']:04d}.jpg")
+        cv2.imwrite(path, latest["raw"])
+        latest["last_snap"] = time.time()
+        msg = f"원본 저장 {latest['n']}장째: {path}"
+        print(msg)
+        return msg
 
     def save():
         if latest["view"] is None:
@@ -183,14 +206,14 @@ def main():
         return cv2.imencode(".jpg", v, [cv2.IMWRITE_JPEG_QUALITY, 80])[1].tobytes() if v is not None else None
 
     if a.web:
-        serve_web(a.port, jpeg, save, det)
+        serve_web(a.port, jpeg, save, det, snap)
     else:
         print("q 종료 · y YOLO 켜기/끄기 · +/- conf 조절 · s 화면 저장")
     print(f"초록 = 대상 물품이고 실제 판정 기준(conf {CFG.vision.conf_threshold}) 이상, 주황 = 대상이지만 기준 미만, 회색 = 다른 물체")
 
     t_last, fps = time.time(), 0.0
     try:
-        loop(a, cap, det, latest, save, t_last, fps)
+        loop(a, cap, det, latest, save, snap, t_last, fps)
     except KeyboardInterrupt:
         pass
     if det:
@@ -200,7 +223,7 @@ def main():
         cv2.destroyAllWindows()
 
 
-def loop(a, cap, det, latest, save, t_last, fps):
+def loop(a, cap, det, latest, save, snap, t_last, fps):
     while True:
         ok, frame = cap.read()
         if not ok:
@@ -211,6 +234,9 @@ def loop(a, cap, det, latest, save, t_last, fps):
         t_last = now
         if det:
             det.submit(frame.copy())
+        latest["raw"] = frame
+        if a.collect and a.auto > 0 and time.time() - latest["last_snap"] >= a.auto:
+            snap()
         view = frame.copy()
         draw_zones(view)
         if det and det.enabled:
@@ -219,6 +245,8 @@ def loop(a, cap, det, latest, save, t_last, fps):
         info = f"{w}x{h}  {fps:.0f} fps"
         if det:
             info += f"  YOLO {'on' if det.enabled else 'off'} conf>={det.conf:.2f} {det.infer_ms:.0f} ms"
+        if a.collect:
+            info += f"  saved {latest['n']}"
         cv2.putText(view, info, (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
         latest["view"] = view
         if a.web:
@@ -231,6 +259,8 @@ def loop(a, cap, det, latest, save, t_last, fps):
             break
         if key == ord("s"):
             save()
+        if key == ord("c"):
+            snap()
         if det and key == ord("y"):
             det.enabled = not det.enabled
             det.boxes = []
