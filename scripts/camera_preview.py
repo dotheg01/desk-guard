@@ -221,6 +221,8 @@ def main():
     cap.release()
     if not a.web:
         cv2.destroyAllWindows()
+    print("종료")
+    os._exit(0)  # 웹 서버·YOLO 스레드가 남아 있으면 Ctrl+C 때 'terminate called' 메시지가 나와서 바로 끝낸다
 
 
 def loop(a, cap, det, latest, save, snap, t_last, fps):
