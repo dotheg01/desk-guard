@@ -61,7 +61,9 @@ class BleImu:
                 device = await self._find()
                 if device is None:
                     print(f"[ble] {self.name}을 찾지 못함, 다시 시도")
+                    self._release_stale()
                     continue
+                self.address = device.address
                 async with BleakClient(device) as client:
                     await client.write_gatt_char(UUID_PERIOD, struct.pack("<H", self.period_ms), response=True)
                     await client.start_notify(UUID_IMU, self._on_notify)
@@ -73,8 +75,25 @@ class BleImu:
                 print(f"[ble] 오류: {e}")
                 await asyncio.sleep(2)
 
-    def stop(self):
+    def _release_stale(self):
+        """이전 실행이 Ctrl+C로 끝나 BlueZ에 연결이 남으면 보드가 광고를 멈춰 못 찾는다 → 끊어 준다."""
+        import subprocess
+        addr = getattr(self, "address", None) or (self.name if self.name.count(":") == 5 else None)
+        if addr is None:
+            try:  # 이름으로 BlueZ가 아는 장치 주소를 찾는다 (GAP 이름이 Arduino로 남은 경우 포함)
+                out = subprocess.run(["bluetoothctl", "devices"], capture_output=True, text=True, timeout=5).stdout
+                cands = [l.split()[1] for l in out.splitlines() if l.startswith("Device") and (self.name in l or l.endswith(" Arduino"))]
+                addr = cands[0] if len(cands) == 1 else None
+            except (OSError, subprocess.SubprocessError, IndexError):
+                addr = None
+        if addr:
+            subprocess.run(["bluetoothctl", "disconnect", addr], capture_output=True, timeout=10)
+
+    def stop(self, timeout=5):
+        """연결을 정상적으로 끊고 끝낸다 (안 끊으면 다음 실행에서 보드를 못 찾음)."""
         self._stop.set()
+        if self.thread.is_alive():
+            self.thread.join(timeout)
 
 
 class FakeImu:

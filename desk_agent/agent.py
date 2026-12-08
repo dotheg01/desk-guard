@@ -262,6 +262,8 @@ def main():
         uno.command("SERVO", cfg.actuator.flag_down_deg)
         devices["notifier"].close()
         uno.close()
+        if devices.get("imu") is not None:
+            devices["imu"].stop()
 
 
 if __name__ == "__main__":
