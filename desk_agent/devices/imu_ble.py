@@ -23,6 +23,16 @@ def decode_imu(data):
 
 
 class BleImu:
+    async def _find(self):
+        """광고 이름(local name)으로 찾는다. 한 번 연결한 뒤에는 BlueZ가 장치 이름을 GAP 이름 'Arduino'로
+        기억해서 find_device_by_name이 실패하므로, 광고 데이터의 local_name도 같이 본다.
+        name에 MAC 주소(AA:BB:...)를 주면 주소로 찾는다."""
+        from bleak import BleakScanner
+        if self.name.count(":") == 5:
+            return await BleakScanner.find_device_by_address(self.name, timeout=10)
+        return await BleakScanner.find_device_by_filter(
+            lambda d, adv: self.name in ((adv.local_name or ""), (d.name or "")), timeout=10)
+
     def __init__(self, monitor, name, period_ms=50):
         self.monitor = monitor
         self.name = name
@@ -48,7 +58,7 @@ class BleImu:
         from bleak import BleakClient, BleakScanner
         while not self._stop.is_set():
             try:
-                device = await BleakScanner.find_device_by_name(self.name, timeout=10)
+                device = await self._find()
                 if device is None:
                     print(f"[ble] {self.name}을 찾지 못함, 다시 시도")
                     continue

@@ -58,6 +58,7 @@ void setup() {
     while (true) { Serial.println("ERR BLE begin 실패"); delay(1000); }
   }
   BLE.setLocalName(DEVICE_NAME);
+  BLE.setDeviceName(DEVICE_NAME);   // GAP 이름도 맞춘다 (기본값 "Arduino"면 재연결 때 이름으로 못 찾음)
   BLE.setAdvertisedService(deskService);
   deskService.addCharacteristic(imuChar);
   deskService.addCharacteristic(periodChar);
