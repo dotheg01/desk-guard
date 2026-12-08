@@ -40,6 +40,23 @@ def parse_functiongemma(content):
              "function": {"name": m.group(1), "arguments": json.dumps(args, ensure_ascii=False)}}]
 
 
+def dedupe_sentences(text):
+    """작은 모델이 같은 문장을 max_tokens까지 반복하는 경우(Jetson 시나리오 5에서 확인)를 정리한다.
+    이미 나온 문장은 버리고, 반복 때문에 잘린 마지막 조각도 버린다."""
+    import re
+    parts = re.split(r"(?<=[.!?。])\s+", text.strip())
+    seen, out = set(), []
+    for i, p in enumerate(parts):
+        key = p.strip()
+        if not key or key in seen:
+            continue
+        if i == len(parts) - 1 and len(parts) > 3 and not re.search(r"[.!?。)]$", key):
+            continue  # 반복하다 max_tokens에서 잘린 꼬리
+        seen.add(key)
+        out.append(key)
+    return " ".join(out)
+
+
 def chat(url, messages, tools, max_tokens=256):
     """(assistant 메시지, 걸린 초, timings) — timings는 llama-server가 주는 토큰 수·속도."""
     body = {"messages": messages, "tools": tools, "temperature": 0, "max_tokens": max_tokens,
@@ -83,7 +100,7 @@ def run_agent(llm, messages, tools, executor, max_steps=6, verbose=True):
             tps = timings.get("predicted_per_second")
             print(f"   [LLM {step}회차, {sec:.2f}s{f', {tps:.1f} tok/s' if tps else ''}] tool_calls {len(calls)}개")
         if not calls:
-            content = msg.get("content") or ""
+            content = dedupe_sentences(msg.get("content") or "")
             messages.append({"role": "assistant", "content": content})
             return content, steps
         messages.append({"role": "assistant", "content": msg.get("content") or "", "tool_calls": calls})
