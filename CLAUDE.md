@@ -1,0 +1,78 @@
+# AI 어시스턴트용 인수인계 (desk-guard)
+
+이 파일은 팀원이 자기 Claude(또는 다른 AI)에게 이 프로젝트를 이어서 맡길 때 읽히는 문서다.
+Claude Code로 이 저장소를 열면 자동으로 읽힌다. 채팅에서 쓸 때는 이 파일을 첨부하고
+"desk-guard 프로젝트 이어서 하자"라고 말하면 된다. (저장소 접근이 없으면 필요한 파일을 같이 첨부한다)
+
+## 1. 프로젝트 한 줄
+
+지능형IoT통신시스템 2026 기말 프로젝트(2인 팀). Jetson Orin Nano에서 **파인튜닝한 소형 LLM 오케스트레이터**가
+카메라(YOLO11n)·IMU(Nano 33 BLE)·조도·스위치 4종 센서의 인식 결과와 사용자 한국어 명령을 종합해,
+책상 물품(책·컵·병)의 누락·이동·건드림을 RGB LED·서보 경고 깃발·MQTT 휴대폰 알림으로 알린다. 오프라인 동작.
+
+채점 기준(안내문): E1 시스템 완성도 25 · E2 파인튜닝·전문가 모델 성능 입증 25 · E3 시연 15 · E4 강좌 매핑 10 ·
+E5 발표 10 · E6 보고서·코드 15, 가점 B1 AI 활용 기록 +5 · B2 센서 융합·복수 액션 +5. 2인 팀은 기여도 균등 몫 50%.
+
+## 2. 팀과 역할
+
+| 담당 | 사람 | GitHub | 주 업무 |
+| --- | --- | --- | --- |
+| A · 하드웨어·비전 | 이승우 | dotheg01 (저장소 소유자) | 배선·스케치, 카메라·YOLO·TensorRT, 센서 융합 실험, MQTT |
+| B · LLM·데이터 | (sews82) | sews82 | 생성기·Colab 파인튜닝·GGUF·모델 평가·루프 측정 |
+
+자세한 체크리스트: `docs/ROLES.md`. 보드(Jetson)는 학교에서 10:00–17:00만 쓸 수 있다 → `docs/BOARD_DAY.md`.
+
+## 3. 지켜야 할 규칙
+
+- **커밋은 각자 자기 GitHub 계정으로.** 커밋 메시지는 한국어. AI 공동 작성자 표기(Co-Authored-By 등)는 넣지 않는다 (팀 결정).
+  대신 AI를 쓴 내용은 `docs/AI_USAGE.md`에 날짜·단계·검증 내용을 한 줄씩 기록한다 (B1 가점 근거).
+- **평가셋은 확정됐다 (2026-12-08, 124문항).** `finetune/eval/A.jsonl`(A 작성), `finetune/eval/B.jsonl`(B 작성).
+  고치면 이미 측정한 점수와 비교가 깨지므로 수정하지 않는다. 새 문항이 꼭 필요하면 팀이 합의하고 새 파일로.
+- **평가 문장을 학습 데이터에 넣지 않는다.** 생성기가 같은 문장을 자동으로 빼지만, 평가셋 문장을 보고
+  비슷하게 베낀 템플릿을 생성기에 넣는 것도 하지 않는다 (일반적인 말투 패턴만 추가).
+- **도구 스키마(`desk_agent/tools.py`)를 바꾸면 학습을 다시 해야 한다.** 학습·실행·평가가 모두 이 파일을 import한다.
+- 수치는 실제 실행 결과만 기록한다. 측정 전 칸은 `【】`로 비워 둔다.
+- 테스트: `python3 -m pytest -q` (보드 없이 27개 통과해야 함).
+
+## 4. 구조 (핵심만)
+
+```
+desk_agent/   tools.py(도구 7개·시스템 프롬프트) executor.py(Guardrails) judge.py(판정·융합·정책표)
+              agent.py(이벤트 큐 메인) llm.py(llama-server 호출) mock_llm.py(규칙 기반 기준선) scenario.py
+              devices/ uno.py imu_ble.py camera.py notifier.py (각각 Fake 버전 포함)
+arduino/      desk_uno/(RGB·서보·조도·스위치) desk_imu_ble/(IMU Notify)  ← 아직 실물 컴파일 미확인
+finetune/     make_desk_data.py + phrases.py(학습 데이터 생성기 v2) eval/(평가셋) evalset.py eval_desk.py
+              Finetune_Colab_desk.ipynb
+results/      실행 결과 JSON (Colab 점수 등)
+docs/         ROLES EVAL_GUIDE COLAB_RUN BOARD_DAY WIRING PRESENTATION_PLAN AI_USAGE
+```
+
+도구 7개: save_baseline, inspect_desk, set_move_permission(item, allowed, zones?), get_last_inspection,
+set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은 이번 요청의 검사 결과와
+정책표(judge.expected_actions)가 맞을 때만 실행된다 (끄기·내리기는 항상 허용).
+
+## 5. 지금까지 결과
+
+| 항목 | 값 | 근거 |
+| --- | --- | --- |
+| 규칙 기반 기준선 (MockLLM) | 55.6% (69/124) | `python3 finetune/eval_desk.py --llm mock` |
+| Qwen3 0.6B 튜닝 전 → 후 (Colab 첫 호출, 생성기 v1) | 45.2% → 82.3% (102/124) | `results/colab_qwen3-0.6b_v1_s0_n1500.json` |
+| v1 학습 후 오답 22개 | wrong_tool 11 · wrong_args 5 · unwanted_call 5 · no_call 1 | 허용+재검사 순서, 지난 결과 조회 표현, 잡담·직접 조작에 호출, 물품 인자 |
+
+v1 GGUF(`qwen3-0.6b-desk-Q8_0.gguf`, 610MB)는 이승우 PC에 있다. 아직 Jetson에서 측정 전.
+
+## 6. 다음 할 일
+
+1. **[B] Colab: Qwen3 0.6B + 생성기 v2 학습** (`docs/COLAB_RUN.md`). 결과 JSON을 `results/`에 커밋, GGUF는 Google Drive.
+   v1(82.3%)과 비교해 "오답 분석 → 데이터 보강" 효과를 보고서 E2에 쓴다.
+2. [B, 선택] FunctionGemma + v2 학습 → 모델 비교.
+3. [A·B, 보드 시간] `docs/BOARD_DAY.md` 1회차: 스케치 컴파일·업로드, `scripts/hw_check.py`, 카메라·YOLO 확인,
+   원본 모델 튜닝 전 점수(`eval_desk.py`), v1·v2 GGUF로 전체 대화 정확도·속도 측정.
+4. 실물 루프 1회 성공 → 설정값 결정 → YOLO 정밀도 측정 → 센서 융합 실험 → 전체 루프 지연.
+5. 보고서 초안(Claude Docs, 이승우 계정)의 `【】` 채우기, 발표자료(`docs/PRESENTATION_PLAN.md`).
+
+## 7. 열린 사항
+
+- 저장소는 Colab 학습 때문에 **임시 public**이다. 학습이 끝나면 이승우가 private으로 되돌린다.
+- 16주차 시연 날짜 미정. Arduino 스케치·BLE·YOLO 코드는 실물 검증 전.
+- 시드는 원래 "학번 끝 4자리" 안내였지만 v1은 0으로 돌렸다. 비교를 위해 v2도 0을 쓴다.
