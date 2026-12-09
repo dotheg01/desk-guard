@@ -32,7 +32,7 @@ E5 발표 10 · E6 보고서·코드 15, 가점 B1 AI 활용 기록 +5 · B2 센
   비슷하게 베낀 템플릿을 생성기에 넣는 것도 하지 않는다 (일반적인 말투 패턴만 추가).
 - **도구 스키마(`desk_agent/tools.py`)를 바꾸면 학습을 다시 해야 한다.** 학습·실행·평가가 모두 이 파일을 import한다.
 - 수치는 실제 실행 결과만 기록한다. 측정 전 칸은 `【】`로 비워 둔다.
-- 테스트: `python3 -m pytest -q` (보드 없이 27개 통과해야 함).
+- 테스트: `python3 -m pytest -q` (보드 없이 28개 통과해야 함).
 
 ## 4. 구조 (핵심만)
 
@@ -72,18 +72,16 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 
 ## 6. 다음 할 일
 
-0. **[A, 보드] 카메라 고정·시연 물건 확정**(머그컵·색 있는 병·그림 많은 책 후보를 미리보기 점수로 비교) → 고정 구도로 150장 추가 수집
-   → 라벨 → `finetune/YOLO_Finetune_Colab.ipynb` 학습 → 실물 루프 재시험.
-1. **[B] Colab: Qwen3 0.6B + 생성기 v2 학습** (`docs/COLAB_RUN.md`). 결과 JSON을 `results/`에 커밋, GGUF는 Google Drive.
-   v1(82.3%)과 비교해 "오답 분석 → 데이터 보강" 효과를 보고서 E2에 쓴다.
-2. [B, 선택] FunctionGemma + v2 학습 → 모델 비교.
-3. [A·B, 보드 시간] `docs/BOARD_DAY.md` 1회차: 스케치 컴파일·업로드, `scripts/hw_check.py`, 카메라·YOLO 확인,
-   원본 모델 튜닝 전 점수(`eval_desk.py`), v1·v2 GGUF로 전체 대화 정확도·속도 측정.
-4. 실물 루프 1회 성공 → 설정값 결정 → YOLO 정밀도 측정 → 센서 융합 실험 → 전체 루프 지연.
+1. **[A, 보드] 카메라 고정·시연 물건 확정**(머그컵·색 있는 병·그림 많은 책 후보를 미리보기 점수로 비교) → 고정 구도로 150장 추가 수집
+   → 라벨 → `finetune/YOLO_Finetune_Colab.ipynb` 학습 → `finetune/yolo_eval.py`로 전후 비교.
+2. **[A·B, 보드] 실물 루프 재시험**: 시연 모델(v3 추천, 검사·이벤트 범주가 가장 높음) + 고정 카메라 + (학습한) YOLO.
+   요청 로그(`logs/requests.jsonl`)를 `results/`로 옮겨 커밋. MQTT 휴대폰 구독까지 확인.
+3. [B] v3가 v2에서 바꾼 점(데이터 개수·생성기 변경)을 `docs/COLAB_RUN.md`나 커밋 메시지에 기록 → 보고서 E2 v1→v2→v3 설명.
+4. 센서 융합 실험(카메라만 vs 카메라+IMU), 전체 루프 지연, (선택) YOLO TensorRT 도커.
 5. 보고서 초안(Claude Docs, 이승우 계정)의 `【】` 채우기, 발표자료(`docs/PRESENTATION_PLAN.md`).
 
 ## 7. 열린 사항
 
-- 저장소는 Colab 학습 때문에 **임시 public**이다. 학습이 끝나면 이승우가 private으로 되돌린다.
+- 저장소는 Colab 학습 때문에 **임시 public**이다. LLM 학습은 끝났고, YOLO Colab 노트북도 저장소를 clone하므로 YOLO 학습 후 이승우가 private으로 되돌린다.
 - 16주차 시연 날짜 미정. 스케치·BLE·MQTT는 실물 확인 완료, YOLO는 우리 데이터로 재학습 필요.
 - 시드는 원래 "학번 끝 4자리" 안내였지만 v1은 0으로 돌렸다. 비교를 위해 v2도 0을 쓴다.
