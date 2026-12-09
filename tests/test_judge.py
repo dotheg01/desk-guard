@@ -113,20 +113,23 @@ def test_light_hysteresis():
 
 def test_imu_touch_and_shock():
     shocks = []
-    m = ImuMonitor(ImuConfig(), on_shock=shocks.append, clock=lambda: 100.0)
+    cfg = ImuConfig()
+    small = 1.0 + (cfg.touch_on_g + cfg.shock_g) / 2   # 건드림이지만 큰 충격은 아님
+    big = 1.0 + cfg.shock_g * 2
+    m = ImuMonitor(cfg, on_shock=shocks.append, clock=lambda: 100.0)
     t = 0.0
     for _ in range(20):
         m.feed(0, 0, 1.0, t)
         t += 0.05
-    for a in (1.0, 1.15, 1.2, 1.1, 1.0, 1.0):  # 작은 흔들림
+    for a in (1.0, small, small, 1.0, 1.0, 1.0):  # 작은 흔들림
         m.feed(0, 0, a, t)
         t += 0.05
     t += 2
-    for a in (1.0, 1.7, 1.0, 1.0):  # 큰 충격
+    for a in (1.0, big, 1.0, 1.0):  # 큰 충격
         m.feed(0, 0, a, t)
         t += 0.05
     ev = m.events_since(0)
-    assert len(ev) == 2 and ev[0]["peak_g"] < 0.5 <= ev[1]["peak_g"]
+    assert len(ev) == 2 and ev[0]["peak_g"] < cfg.shock_g <= ev[1]["peak_g"]
     assert len(shocks) == 1
 
 

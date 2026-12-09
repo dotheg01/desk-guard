@@ -11,7 +11,7 @@
   5 shock  : 책상을 손바닥으로 세게 치기·책상 밀기 (큰 충격으로 잡아야 함)
 
 결과: 단계별 0.5초 구간 최대 편차(g)의 분포와 추천 기준값. results/imu_calib_<시각>.json 에 저장.
-현재 기준(config.ImuConfig): touch_on 0.08 g, touch_off 0.03 g, shock 0.50 g.
+기준(config.ImuConfig)은 2026-12-09 측정(results/imu_calib_1209_142149.json)으로 정했다.
 """
 import argparse
 import json
@@ -110,14 +110,14 @@ def main():
     ble.stop()
 
     S = result["steps"]
-    noise = max(S["idle"]["max"], S["near"]["p90"])
+    noise = max(S["idle"]["max"], S["near"]["max"])
     touch_on = round(max(0.03, noise * 1.5), 3)
-    weak = max(S["touch"]["p90"], S["tap"]["p90"])        # 건드림 쪽의 큰 값
+    weak = max(S["touch"]["max"], S["tap"]["max"])        # 건드림 쪽의 가장 큰 값 (이보다 커야 큰 충격)
     strong = sorted(S["shock"]["top5"])[len(S["shock"]["top5"]) // 2] if S["shock"]["top5"] else 0  # 큰 충격 대표값
     shock = round((weak * strong) ** 0.5, 3) if strong > weak > 0 else None
     result["suggest"] = {
         "touch_on_g": touch_on, "touch_off_g": round(touch_on * 0.4, 3), "shock_g": shock,
-        "rule": "touch_on = max(idle 최대, near 상위10%) × 1.5 · shock = 건드림/톡톡 상위10%와 큰 충격 중앙값의 기하평균",
+        "rule": "touch_on = max(idle, near 최대) × 1.5 · shock = 건드림·톡톡 최대와 큰 충격 상위5 중앙값의 기하평균",
         "notes": [],
     }
     n = result["suggest"]["notes"]

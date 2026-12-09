@@ -34,9 +34,11 @@ class LightConfig:
 
 @dataclass
 class ImuConfig:
-    touch_on_g: float = 0.08         # |a| - 1g 편차가 이보다 크면 '건드림' 시작
-    touch_off_g: float = 0.03        # 이보다 작아지면 '건드림' 끝 (히스테리시스)
-    shock_g: float = 0.50            # 이보다 크면 '큰 충격' → 즉시 검사 이벤트
+    # 2026-12-09 측정 (scripts/imu_calibrate.py, 피크 유지 스케치, results/imu_calib_1209_142149.json)
+    #   가만히 ≤0.004 · 옆에서 걷기 ≤0.010 · 물건 집기/톡톡 ≤0.030 · 손바닥으로 세게 치기 0.068~0.113 g
+    touch_on_g: float = 0.015        # |a| 편차가 이보다 크면 '건드림' 시작 (주변 진동 최대 0.010의 1.5배)
+    touch_off_g: float = 0.006       # 이보다 작아지면 '건드림' 끝 (히스테리시스, 정지 잡음 0.004 위)
+    shock_g: float = 0.05            # 이보다 크면 '큰 충격' → 즉시 검사 (톡톡 최대 0.030과 세게 치기 0.068 사이)
     shock_cooldown_s: float = 5.0    # 큰 충격 이벤트는 이 간격 안에 한 번만 (연속 두드림에 검사가 줄줄이 쌓이지 않게)
     shock_settle_s: float = 2.0      # 충격 직후엔 카메라도 흔들려 '검출 불안정'이 나오므로 잠깐 기다렸다 검사
     min_gap_s: float = 1.0           # 이벤트 사이 최소 간격 (같은 흔들림 중복 방지)
