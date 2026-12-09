@@ -61,6 +61,7 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 | Jetson 실측 v1 (2026-12-08) | 첫 호출 82.3% (Colab과 동일) · 전체 대화 70.2% · 문항당 1.91s · 55.4 tok/s · 시나리오 7/7 | `results_jetson_v1.json`, `scenario_v1_jetson.json` (Jetson results/, 커밋 예정) |
 | Jetson 모델 비교 (2026-12-09, 세진) 첫 호출 / 전체 대화 | FunctionGemma 원본 12.9/12.1 · Qwen3 0.6B 원본 58.9/27.4 · Qwen3 1.7B 원본 61.3/28.2 · **v1 82.3/70.2 · v2 89.5/84.7 · v3 87.1/85.5** (v3는 서버 500 오류 1문항 포함) | `results/results_jetson_{fg-base,q06-base,q17-base,v1,q06-v2,q06-v3}.json` |
 | 기본 yolo11n 책상 시험셋 50장 | conf 0.40 재현율 책 17.8% · 컵 95.1% · 병 77.8% · 사람 18.8% | `results/yolo_eval_base_yolo11n.json` |
+| YOLO 학습 (2026-12-09) 고정 카메라 시험셋 R@0.4 전 → 후 | 책 61.5→76.9 · 컵 90.0→96.7 · 병 81.8→100 · 사람 85.7→85.7 (test_old: 책 17.8→100) | `docs/YOLO_DATA.md`, `models/desk_yolo11n.pt` |
 
 ### 2026-12-08 보드 1회차에서 확인한 것
 - 하드웨어 전부 동작: Uno(LED·서보·스위치·CdS, 포트 ACM1), Nano 33 BLE(IMU_REV 2 = BMI270, 16 Hz·손실 0), 카메라, MQTT(인증 broker, state·alert 수신).
