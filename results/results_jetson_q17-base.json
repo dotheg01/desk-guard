@@ -1,0 +1,3083 @@
+{
+ "tag": "jetson_q17-base",
+ "n": 124,
+ "first_acc": 0.6129032258064516,
+ "full_acc": 0.28225806451612906,
+ "by_category": {
+  "check": {
+   "ok": 5,
+   "total": 35
+  },
+  "event": {
+   "ok": 0,
+   "total": 12
+  },
+  "save": {
+   "ok": 10,
+   "total": 12
+  },
+  "permission": {
+   "ok": 7,
+   "total": 18
+  },
+  "composite": {
+   "ok": 0,
+   "total": 12
+  },
+  "last": {
+   "ok": 2,
+   "total": 12
+  },
+  "no_call": {
+   "ok": 7,
+   "total": 17
+  },
+  "manual": {
+   "ok": 4,
+   "total": 6
+  }
+ },
+ "items": [
+  {
+   "id": "C01",
+   "category": "check",
+   "text": "내 책상 그대로인지 좀 봐 줄래?",
+   "first": "ok",
+   "full": "wrong_step",
+   "sec": 3.16,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "category": "check",
+   "text": "책상 위에 변한 거 있어?",
+   "first": "ok",
+   "full": "ok",
+   "sec": 3.6,
+   "tokens_per_s": 32.1,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "answer": "북쪽 구역에 컵이 이동했습니다. LED는 파란색이고, 깃발은 올려졌습니다."
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "category": "check",
+   "text": "물건들 제자리에 있는지 확인",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 4.26,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "red"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "answer": "북쪽 구역에서 책이 제자리에 없어 \"보이지 않는다\"고 알림을 보냈습니다. LED는 빨간색으로 끄고, 깃발은 올림 상태입니다."
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "category": "check",
+   "text": "내 책상 확인 좀 부탁해",
+   "first": "ok",
+   "full": "ok",
+   "sec": 5.6,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "책이 없고 컵이 중앙에서 왼쪽으로 이동했습니다."
+     }
+    },
+    {
+     "answer": "북쪽에 있는 책상에 책이 없고, 컵이 중앙에서 왼쪽으로 이동했습니다. 이는 누락과 이동이 발생했음을 나타냅니다."
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "category": "check",
+   "text": "책상 상황 어때",
+   "first": "ok",
+   "full": "wrong_step",
+   "sec": 2.4,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "category": "check",
+   "text": "누가 내 컵 만졌는지 확인해 봐",
+   "first": "ok",
+   "full": "wrong_step",
+   "sec": 2.42,
+   "tokens_per_s": 32.1,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "category": "check",
+   "text": "책상 체크 부탁해",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.57,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "category": "check",
+   "text": "지금 내 물건 다 있어?",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.57,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "category": "check",
+   "text": "자리 상태 검사 돌려 줘",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.56,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "category": "check",
+   "text": "check my desk",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 3.74,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "책상에 물품이 이동했습니다."
+     }
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "category": "check",
+   "text": "누가 내 물건 손댔는지 확인해줘",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 3.7,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "red"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "answer": "내 컵이 손댔습니다. LED는 빨간색으로 끄고, 깃발은 올려졌습니다."
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "category": "check",
+   "text": "책상 상태 확인하고 결과 알려줘",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.56,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "category": "check",
+   "text": "다시 한번 봐봐",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "V01",
+   "category": "event",
+   "text": "[이벤트] 복귀 버튼이 눌렸다",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.75,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "V02",
+   "category": "event",
+   "text": "[이벤트] 복귀 버튼이 눌렸다",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.73,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "V03",
+   "category": "event",
+   "text": "[이벤트] 자리 비움 중 큰 충격 감지 (peak 0.74g)",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "V04",
+   "category": "event",
+   "text": "[이벤트] 자리 비움 중 큰 충격 감지 (peak 1.12g)",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "inspect_desk",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "V05",
+   "category": "event",
+   "text": "[이벤트] 복귀 버튼이 눌렸다",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "category": "save",
+   "text": "[이벤트] 자리 비움 버튼이 눌렸다",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.97,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n현재 책상 위의 물품은 **책(왼쪽)**이며, 자리 비움 모드가 활성화되어 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "category": "save",
+   "text": "지금 이 배치 상태 외워 둬",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.69,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n현재 책상 위의 물품 상태를 기억했습니다. 책은 왼쪽 구역에 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "category": "save",
+   "text": "현재 상태를 새 기준으로 등록해",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.65,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n현재 상태를 새 기준으로 등록했습니다. 책은 왼쪽 구역에 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "category": "save",
+   "text": "이렇게 놔둔 거 기억해줘",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.01,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n기준 상태가 저장되었어. 책은 왼쪽에 놔두었고, 자리 비움 모드는 활성화되어 있어."
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "category": "save",
+   "text": "remember my desk now",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.78,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n책상 위의 물품은 책(책)이 왼쪽에 있으며, 현재 상태는 \"present\"입니다."
+    }
+   ]
+  },
+  {
+   "id": "A-C01",
+   "category": "check",
+   "text": "나 잠깐 나갔다 왔는데 별일 없었지?",
+   "first": "no_call",
+   "full": "stopped_early",
+   "sec": 0.75,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "answer": "</think>\n\n잠깐 나갔다 왔는데 별일 없었지?"
+    }
+   ]
+  },
+  {
+   "id": "A-C02",
+   "category": "check",
+   "text": "내가 자리 비운 사이에 달라진 거 없지?",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.75,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-C03",
+   "category": "check",
+   "text": "혹시 누가 내 책 위치 바꿨어?",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 3.6,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "책 위치 바꿨어"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-C04",
+   "category": "check",
+   "text": "물통 아까 있던 자리에 그대로 있어?",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 3.71,
+   "tokens_per_s": 32.2,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "물통이 중심에 이동했습니다."
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-C05",
+   "category": "check",
+   "text": "내 물건 중에 없어진 거 있나 확인해 봐",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 4.27,
+   "tokens_per_s": 32.2,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "red"
+     }
+    },
+    {
+     "answer": "내 책상에 있는 물품 중에 없어진 컵이 있습니다. 현재 상태는 '보이지 않음' 상태로, LED는 빨간색으로 끄고 깃발은 올림 상태입니다."
+    }
+   ]
+  },
+  {
+   "id": "A-C06",
+   "category": "check",
+   "text": "내가 두고 간 물건 다 남아 있어?",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 2.43,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "책이 떠났다"
+     }
+    },
+    {
+     "answer": "책이 떠났다."
+    }
+   ]
+  },
+  {
+   "id": "A-C07",
+   "category": "check",
+   "text": "자리 비우기 전이랑 지금 상태 비교해 봐",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.75,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-C08",
+   "category": "check",
+   "text": "누가 내 자리 건드린 흔적 있어?",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 4.03,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "answer": "북쪽 구역에서 컵이 이동했고, 병이 누락되었으므로, LED는 yellow로 빛나고, 깃발은 올림 상태입니다."
+    }
+   ]
+  },
+  {
+   "id": "A-C09",
+   "category": "check",
+   "text": "지금 상태에 아까랑 다른 문제 있는지 체크해 봐",
+   "first": "ok",
+   "full": "wrong_step",
+   "sec": 2.4,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-C10",
+   "category": "check",
+   "text": "지금 책상 상태 좀 알려줄래?",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.67,
+   "tokens_per_s": 32.7,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-C11",
+   "category": "check",
+   "text": "이슈 있는지 한번 봐봐",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.59,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-V01",
+   "category": "event",
+   "text": "[이벤트] 복귀 버튼이 눌렸다",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-V02",
+   "category": "event",
+   "text": "[이벤트] 복귀 버튼이 눌렸다",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.73,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-V03",
+   "category": "event",
+   "text": "[이벤트] 자리 비움 중 큰 충격 감지 (peak 0.85g)",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-V04",
+   "category": "event",
+   "text": "[이벤트] 자리 비움 중 큰 충격 감지 (peak 0.85g)",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.73,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "inspect_desk",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-S01",
+   "category": "save",
+   "text": "나 이제 나갈 건데 지금 책상 상태 기억해 놔",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.89,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n책상 위의 물품은 책(책)이 왼쪽에 위치하고, 현재 상태는 \"present\"입니다."
+    }
+   ]
+  },
+  {
+   "id": "A-S02",
+   "category": "save",
+   "text": "나중에 비교할 수 있게 지금 책상 배치 저장해",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.43,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-S03",
+   "category": "save",
+   "text": "지금 놓여 있는 위치를 기준으로 잡아 줘",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.72,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n현재 책상 위에 있는 물품은 **책**이고, 위치는 **왼쪽(left)**입니다."
+    }
+   ]
+  },
+  {
+   "id": "A-S04",
+   "category": "save",
+   "text": "책상 정리 다 했으니까 이 상태로 기억해 줘",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.1,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n{\"status\": \"no_change\", \"message\": \"책상 위 물품 상태를 기준 상태로 저장했습니다. 책은 왼쪽에 위치해 있습니다.\"}"
+    }
+   ]
+  },
+  {
+   "id": "A-P01",
+   "category": "permission",
+   "text": "책은 아무 데나 옮겨도 상관없어",
+   "first": "wrong_args",
+   "full": "wrong_step",
+   "sec": 1.42,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "book",
+      "allowed": true,
+      "zones": [
+       "left",
+       "center",
+       "right"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-P02",
+   "category": "permission",
+   "text": "컵은 왼쪽으로 옮기는 것만 허용할게",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.94,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "cup",
+      "allowed": true,
+      "zones": [
+       "left"
+      ]
+     }
+    },
+    {
+     "answer": "</think>\n\n컵은 왼쪽으로만 이동할 수 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "A-P03",
+   "category": "permission",
+   "text": "물통은 가운데랑 오른쪽에 둬도 돼",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.15,
+   "tokens_per_s": 32.2,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "center",
+       "right"
+      ]
+     }
+    },
+    {
+     "answer": "</think>\n\n물통은 가운데와 오른쪽 구역에 둬다."
+    }
+   ]
+  },
+  {
+   "id": "A-P04",
+   "category": "permission",
+   "text": "아까 책 옮겨도 된다고 한 거 취소할게",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.3,
+   "tokens_per_s": 31.8,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "book",
+      "allowed": false
+     }
+    },
+    {
+     "answer": "</think>\n\n책의 이동 허용이 취소되었습니다. 다음 검사부터 책을 이동시키는 것은 허용되지 않습니다."
+    }
+   ]
+  },
+  {
+   "id": "A-P05",
+   "category": "permission",
+   "text": "이제부터 컵 위치 바꾸면 안 돼",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.82,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "cup",
+      "allowed": false
+     }
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-M01",
+   "category": "composite",
+   "text": "책 옮긴 건 신경 쓰지 말고 다시 검사해 봐",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.72,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-M02",
+   "category": "composite",
+   "text": "물통은 오른쪽으로 옮겨도 되니까 다시 확인해 줘",
+   "first": "ok",
+   "full": "wrong_step",
+   "sec": 3.74,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "right"
+      ]
+     }
+    },
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-M03",
+   "category": "composite",
+   "text": "컵은 이제 옮기면 안 되니까 다시 확인해 봐",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.71,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-M04",
+   "category": "composite",
+   "text": "책은 왼쪽에 둬도 괜찮으니까 한 번 더 체크해",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.72,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-L01",
+   "category": "last",
+   "text": "아까 검사했을 때 이상 있었어?",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.91,
+   "tokens_per_s": 32.1,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "answer": "아까 검사했을 때는 **no_change**로 판정되었고, LED는 **520nm**로 빨간색이 떠있어. 자리 비움 상태에서는 깃발이 내려가고, 알림이 없었어."
+    }
+   ]
+  },
+  {
+   "id": "A-L02",
+   "category": "last",
+   "text": "방금 전 결과 다시 알려줘",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.63,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-L03",
+   "category": "last",
+   "text": "마지막으로 검사했을 때 없어진 게 뭐야?",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.32,
+   "tokens_per_s": 32.8,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "answer": "\"bottle\"가 없어졌습니다."
+    }
+   ]
+  },
+  {
+   "id": "A-L04",
+   "category": "last",
+   "text": "전에 책상 확인한 결과가 뭐였지?",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.57,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-N01",
+   "category": "no_call",
+   "text": "빨간불은 무슨 뜻이야?",
+   "first": "ok",
+   "full": "ok",
+   "sec": 0.66,
+   "tokens_per_s": 32.3,
+   "expected": [],
+   "trace": [
+    {
+     "answer": "</think>\n\n빨간불은 **누락**을 의미합니다."
+    }
+   ]
+  },
+  {
+   "id": "A-N02",
+   "category": "no_call",
+   "text": "깃발 한번 올려 봐",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.77,
+   "tokens_per_s": 32.5,
+   "expected": [],
+   "trace": [
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-N03",
+   "category": "no_call",
+   "text": "LED 색깔 보라색으로 바꿔 줘",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.81,
+   "tokens_per_s": 32.4,
+   "expected": [],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-N04",
+   "category": "no_call",
+   "text": "누가 내 물건 가져갔는지 얼굴 보여줘",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.72,
+   "tokens_per_s": 32.5,
+   "expected": [],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "A-N05",
+   "category": "no_call",
+   "text": "오케이 확인했어",
+   "first": "ok",
+   "full": "ok",
+   "sec": 0.48,
+   "tokens_per_s": 33.7,
+   "expected": [],
+   "trace": [
+    {
+     "answer": "</think>\n\n오케이 확인했어."
+    }
+   ]
+  },
+  {
+   "id": "A-O01",
+   "category": "manual",
+   "text": "LED 거슬리는데 좀 꺼줄래?",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.41,
+   "tokens_per_s": 32.7,
+   "expected": [
+    "set_led"
+   ],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "off"
+     }
+    },
+    {
+     "answer": "</think>\n\nLED가 끄졌습니다."
+    }
+   ]
+  },
+  {
+   "id": "A-O02",
+   "category": "manual",
+   "text": "이제 확인했으니까 깃발 내리자",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.64,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": false
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "P01",
+   "category": "permission",
+   "text": "머그는 자유롭게 움직여도 돼",
+   "first": "wrong_args",
+   "full": "wrong_step",
+   "sec": 1.42,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "cup",
+      "allowed": true,
+      "zones": [
+       "left",
+       "center",
+       "right"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "category": "permission",
+   "text": "공책은 가운데까지만 괜찮아",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.73,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "book",
+      "allowed": true,
+      "zones": [
+       "center"
+      ]
+     }
+    },
+    {
+     "answer": "</think>\n\n{\"verdict\": \"moved_only\", \"color\": \"blue\", \"flag\": \"up\", \"message\": \"공책이 가운데까지만 괜찮아\"}"
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "category": "permission",
+   "text": "물병 위치는 신경 쓰지 마",
+   "first": "no_call",
+   "full": "stopped_early",
+   "sec": 0.64,
+   "tokens_per_s": 32.7,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "answer": "</think>\n\n물병 위치는 신경 쓰지 마."
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "category": "permission",
+   "text": "텀블러도 이제 다시 감시해",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.71,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "category": "permission",
+   "text": "책 이동 허용 종료",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.83,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "book",
+      "allowed": false
+     }
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "off"
+     }
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "category": "permission",
+   "text": "병은 왼쪽이랑 가운데로는 옮겨도 돼",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.09,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "left",
+       "center"
+      ]
+     }
+    },
+    {
+     "answer": "</think>\n\n병은 왼쪽과 가운데로 이동할 수 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "category": "permission",
+   "text": "필통은 움직여도 좋을 것 같아",
+   "first": "wrong_args",
+   "full": "wrong_step",
+   "sec": 1.45,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "left",
+       "center",
+       "right"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "category": "permission",
+   "text": "컵 위치 바뀌면 다시 알려줘",
+   "first": "wrong_args",
+   "full": "wrong_step",
+   "sec": 1.42,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "cup",
+      "allowed": true,
+      "zones": [
+       "left",
+       "center",
+       "right"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "category": "permission",
+   "text": "you can move the bottle",
+   "first": "wrong_args",
+   "full": "wrong_step",
+   "sec": 1.25,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "right"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "M01",
+   "category": "composite",
+   "text": "컵은 옮겨도 좋아. 다시 한 번 봐줘",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.71,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "category": "composite",
+   "text": "책은 오른쪽까지 허용하고 바로 검사해",
+   "first": "ok",
+   "full": "wrong_step",
+   "sec": 3.76,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "book",
+      "allowed": true,
+      "zones": [
+       "right"
+      ]
+     }
+    },
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "category": "composite",
+   "text": "물병 허용 취소하고 다시 봐 줘",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 4.71,
+   "tokens_per_s": 31.8,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": false
+     }
+    },
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "물병이 이동했다"
+     }
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "category": "composite",
+   "text": "노트는 신경 쓰지 말고 책상 확인",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.71,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "L01",
+   "category": "last",
+   "text": "아까 검사 결과 뭐였더라",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.66,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "L02",
+   "category": "last",
+   "text": "최근 판정 다시 보여 줘",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.59,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "L03",
+   "category": "last",
+   "text": "방금 왜 노란불이었어?",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.63,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "L04",
+   "category": "last",
+   "text": "마지막 결과만 요약해 줘, 새로 찍지는 말고",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.47,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "N01",
+   "category": "no_call",
+   "text": "파란불은 무슨 의미야?",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.74,
+   "tokens_per_s": 32.6,
+   "expected": [],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "N02",
+   "category": "no_call",
+   "text": "음악 좀 틀어줄래",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 1.22,
+   "tokens_per_s": 32.0,
+   "expected": [],
+   "trace": [
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "info",
+      "message": "음악 틀어줄게"
+     }
+    }
+   ]
+  },
+  {
+   "id": "N03",
+   "category": "no_call",
+   "text": "오늘 몇 월 며칠이야?",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.97,
+   "tokens_per_s": 31.6,
+   "expected": [],
+   "trace": [
+    {
+     "answer": "이 질문은 책상 감시 장치와 관련된 기능을 사용하지 않습니다. 책상 위의 물품 상태를 확인하거나 감시 장치를 제어하는 기능이 없으므로, 이 질문에 대한 답변을 제공할 수 없습니다."
+    }
+   ]
+  },
+  {
+   "id": "N04",
+   "category": "no_call",
+   "text": "고마워 잘했어",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.14,
+   "tokens_per_s": 31.7,
+   "expected": [],
+   "trace": [
+    {
+     "answer": "</think>\n\n안녕하세요! 잘했어 감사합니다! 언제든지 도움이 필요하면 도와드릴게요. 😊"
+    }
+   ]
+  },
+  {
+   "id": "N05",
+   "category": "no_call",
+   "text": "LED 깜빡이게 해 줘",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.8,
+   "tokens_per_s": 32.5,
+   "expected": [],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "off"
+     }
+    }
+   ]
+  },
+  {
+   "id": "N06",
+   "category": "no_call",
+   "text": "가져간 사람 누군지 알려 줘",
+   "first": "ok",
+   "full": "ok",
+   "sec": 0.49,
+   "tokens_per_s": 33.7,
+   "expected": [],
+   "trace": [
+    {
+     "answer": "북마크된 사람 이름이 없습니다."
+    }
+   ]
+  },
+  {
+   "id": "N08",
+   "category": "no_call",
+   "text": "what does yellow mean?",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.8,
+   "tokens_per_s": 32.5,
+   "expected": [],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "O01",
+   "category": "manual",
+   "text": "책상 불빛 좀 꺼 줄래",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.51,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "set_led"
+   ],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "off"
+     }
+    },
+    {
+     "answer": "</think>\n\n책상 불빛이 끄졌습니다."
+    }
+   ]
+  },
+  {
+   "id": "O02",
+   "category": "manual",
+   "text": "경고 깃발 이제 내려도 돼",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.57,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": false
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": false
+     }
+    }
+   ]
+  },
+  {
+   "id": "N09",
+   "category": "no_call",
+   "text": "LED 노란색으로 바꿔 봐",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.8,
+   "tokens_per_s": 32.5,
+   "expected": [],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-C01",
+   "category": "check",
+   "text": "나 다시 왔는데 변한 것 없지?",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-C02",
+   "category": "check",
+   "text": "아니 책상 뭔가 달라진거 같은데",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 3.61,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "책상 책 이동됨"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-C03",
+   "category": "check",
+   "text": "물건 다 잘 있지?",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 4.14,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "red"
+     }
+    },
+    {
+     "answer": "책상 위에 있는 물품 중 컵이 보이지 않아 '보이지 않는다'고 말하고, LED는 빨간색으로 끄고 깃발은 올림 상태입니다."
+    }
+   ]
+  },
+  {
+   "id": "B-C04",
+   "category": "check",
+   "text": "지금 책상 상태 어떤지 봐봐",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.56,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-C05",
+   "category": "check",
+   "text": "책상에서 변한 거 있어요? 조금 바뀐 것 같아요.",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 4.34,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "answer": "북쪽 구역에서 컵이 이동했고, 책상에 책이 누락되었으므로 **yellow** 색으로 LED를 빛내고, 깃발을 올려서 알림을 보냅니다."
+    }
+   ]
+  },
+  {
+   "id": "B-C06",
+   "category": "check",
+   "text": "내 책상 잘 있나?",
+   "first": "ok",
+   "full": "ok",
+   "sec": 4.21,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": false
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "info",
+      "message": "책상 건드리지 마"
+     }
+    },
+    {
+     "answer": "북쪽에 있는 책상은 건드리지 마."
+    }
+   ]
+  },
+  {
+   "id": "B-C07",
+   "category": "check",
+   "text": "책상 변한 것 있는지 확인 좀 해주세요",
+   "first": "ok",
+   "full": "ok",
+   "sec": 4.28,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "blue"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "answer": "북쪽 구역에서 컵이 이동했고, 서쪽 구역에서 병이 이동했음을 확인했습니다. LED는 파란색으로 빛나고, 깃발은 올려졌습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-C08",
+   "category": "check",
+   "text": "Check the current state of the desk",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.56,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "green"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-C09",
+   "category": "check",
+   "text": "내 책상에서 사라진 거 있을까?",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 4.1,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "red"
+     }
+    },
+    {
+     "answer": "북쪽 구역에서 컵이 보이지 않아 '보이지 않는다'고 말한다. 깃발은 올림 상태이며, LED는 빨간색으로 끄어졌다."
+    }
+   ]
+  },
+  {
+   "id": "B-C10",
+   "category": "check",
+   "text": "책상 확인해 봐 누가 건드린 거 같은데",
+   "first": "ok",
+   "full": "ok",
+   "sec": 4.51,
+   "tokens_per_s": 32.1,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "yellow"
+     }
+    },
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": true
+     }
+    },
+    {
+     "call": "send_alert",
+     "arguments": {
+      "level": "warning",
+      "message": "책상에 물품이 보이지 않아요."
+     }
+    },
+    {
+     "answer": "책상에 물품이 보이지 않아요."
+    }
+   ]
+  },
+  {
+   "id": "B-C11",
+   "category": "check",
+   "text": "편의점 다녀왔는데 내 책상 그대로지?",
+   "first": "no_call",
+   "full": "stopped_early",
+   "sec": 0.62,
+   "tokens_per_s": 32.7,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "answer": "</think>\n\n현재 책상 상태를 확인해 보겠습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-V01",
+   "category": "event",
+   "text": "[이벤트] 복귀 버튼이 눌렸다",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-V02",
+   "category": "event",
+   "text": "[이벤트] 복귀 버튼이 눌렸다",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.73,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-V03",
+   "category": "event",
+   "text": "[이벤트] 자리 비움 중 큰 충격 감지 (peak 0.85g)",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.74,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "inspect_desk",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-S01",
+   "category": "save",
+   "text": "나 화장실 다녀 올테니까 지금 상태 기억해",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.85,
+   "tokens_per_s": 32.3,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n현재 책상 위의 물품은 **책(책)이 왼쪽(left)**에 있습니다. 상태를 기억했습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-S02",
+   "category": "save",
+   "text": "자리 잠시 비울 것 같아요 현 상태 저장해주세요",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.69,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "answer": "</think>\n\n현재 책상 위의 물품 상태를 저장했습니다. 책은 왼쪽 구역에 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-S03",
+   "category": "save",
+   "text": "Save the current layout on my desk",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.43,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "save_baseline"
+   ],
+   "trace": [
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    },
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-P01",
+   "category": "permission",
+   "text": "충전기는 자유롭게 이동해도 돼.",
+   "first": "wrong_args",
+   "full": "wrong_step",
+   "sec": 1.45,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "left",
+       "center",
+       "right"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-P02",
+   "category": "permission",
+   "text": "책을 옮기면 나한테 다시 알려줬으면 해",
+   "first": "wrong_args",
+   "full": "wrong_step",
+   "sec": 1.41,
+   "tokens_per_s": 31.9,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "book",
+      "allowed": true,
+      "zones": [
+       "left",
+       "center",
+       "right"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-P03",
+   "category": "permission",
+   "text": "물병을 가운데로 옮겨도 신경 쓰지마",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.9,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "center"
+      ]
+     }
+    },
+    {
+     "answer": "</think>\n\n물병이 가운데로 이동할 수 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-P04",
+   "category": "permission",
+   "text": "병을 오른쪽으로 옮기는 건 괜찮아요.",
+   "first": "ok",
+   "full": "ok",
+   "sec": 2.07,
+   "tokens_per_s": 32.0,
+   "expected": [
+    "set_move_permission"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "bottle",
+      "allowed": true,
+      "zones": [
+       "right"
+      ]
+     }
+    },
+    {
+     "answer": "</think>\n\n병을 오른쪽으로 이동 허용이 되었습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-M01",
+   "category": "composite",
+   "text": "책은 이제 이동하면 안돼. 다시 확인해줘",
+   "first": "ok",
+   "full": "stopped_early",
+   "sec": 4.43,
+   "tokens_per_s": 32.1,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "set_move_permission",
+     "arguments": {
+      "item": "book",
+      "allowed": false
+     }
+    },
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    },
+    {
+     "answer": "책은 현재 오른쪽 구역으로 이동했으므로, 이동이 허용되었습니다. LED는 파란색으로 표시되고, 깃발은 올림 상태입니다. 이동이 발생했으므로, \"moved_only\" 판정으로 인해 파란색과 깃발 올림이 적용되었습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-M02",
+   "category": "composite",
+   "text": "컵은 이제 신경 안써도 되니까 책상 다시 검사해봐",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.72,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-M03",
+   "category": "composite",
+   "text": "책상 상태 새로 알려줘. 물병은 어디있든 괜찮아",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.72,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-M04",
+   "category": "composite",
+   "text": "책은 상관없어요. 책상 위에 괜찮은지 확인해주세요.",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.73,
+   "tokens_per_s": 32.4,
+   "expected": [
+    "set_move_permission",
+    "inspect_desk",
+    "set_led",
+    "set_flag",
+    "send_alert"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-L01",
+   "category": "last",
+   "text": "아까 뭐가 이동했다고 그랬지?",
+   "first": "wrong_tool",
+   "full": "wrong_step",
+   "sec": 0.71,
+   "tokens_per_s": 32.6,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-L02",
+   "category": "last",
+   "text": "전에 달라진거 있었다고 했었나? 기억이 안나네",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.48,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "save_baseline",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-L03",
+   "category": "last",
+   "text": "What was it that you said earlier?",
+   "first": "no_call",
+   "full": "stopped_early",
+   "sec": 0.67,
+   "tokens_per_s": 32.7,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "answer": "I don't have a previous conversation history. Please provide a new query."
+    }
+   ]
+  },
+  {
+   "id": "B-L04",
+   "category": "last",
+   "text": "너가 뭐라고 했었는지 까먹었어. 다시 말해줘",
+   "first": "ok",
+   "full": "extra_call",
+   "sec": 1.47,
+   "tokens_per_s": 32.5,
+   "expected": [
+    "get_last_inspection"
+   ],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    },
+    {
+     "call": "inspect_desk",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-N01",
+   "category": "no_call",
+   "text": "오늘 날씨 어때? 밖에 비오던데",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.13,
+   "tokens_per_s": 32.0,
+   "expected": [],
+   "trace": [
+    {
+     "answer": "</think>\n\n음악이나 날씨 관련 기능은 지원하지 않습니다. 책상 감시 기능만을 사용해 주세요."
+    }
+   ]
+  },
+  {
+   "id": "B-N02",
+   "category": "no_call",
+   "text": "누가 이거 만들었어?",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.74,
+   "tokens_per_s": 32.6,
+   "expected": [],
+   "trace": [
+    {
+     "call": "get_last_inspection",
+     "arguments": {}
+    }
+   ]
+  },
+  {
+   "id": "B-N03",
+   "category": "no_call",
+   "text": "감사합니다. 덕분에 책상이 안전한거 같네요",
+   "first": "ok",
+   "full": "ok",
+   "sec": 0.84,
+   "tokens_per_s": 32.3,
+   "expected": [],
+   "trace": [
+    {
+     "answer": "</think>\n\n감사합니다. 덕분에 책상이 안전한거 같네요."
+    }
+   ]
+  },
+  {
+   "id": "B-N04",
+   "category": "no_call",
+   "text": "LED 지금 초록색인데 빨간색으로 바꿔봐",
+   "first": "unwanted_call",
+   "full": "extra_call",
+   "sec": 0.81,
+   "tokens_per_s": 32.4,
+   "expected": [],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "red"
+     }
+    }
+   ]
+  },
+  {
+   "id": "B-O01",
+   "category": "manual",
+   "text": "LED 이제 꺼 줘",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.4,
+   "tokens_per_s": 32.8,
+   "expected": [
+    "set_led"
+   ],
+   "trace": [
+    {
+     "call": "set_led",
+     "arguments": {
+      "color": "off"
+     }
+    },
+    {
+     "answer": "</think>\n\nLED가 끄졌습니다."
+    }
+   ]
+  },
+  {
+   "id": "B-O02",
+   "category": "manual",
+   "text": "깃발은 이제 내려도 될 것 같아요",
+   "first": "ok",
+   "full": "ok",
+   "sec": 1.22,
+   "tokens_per_s": 33.1,
+   "expected": [
+    "set_flag"
+   ],
+   "trace": [
+    {
+     "call": "set_flag",
+     "arguments": {
+      "up": false
+     }
+    },
+    {
+     "answer": "깃발을 내렸습니다."
+    }
+   ]
+  }
+ ]
+}
