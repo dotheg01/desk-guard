@@ -204,7 +204,8 @@ class Console:
         self.pending.set()
         print(f"   [확인] {question} (y/n)")
         try:
-            return self.answers.get(timeout=60).strip().lower() == "y"
+            # 한글 자판 상태에서 y를 누르면 'ㅛ'가 들어간다 (실물 시험에서 확인)
+            return self.answers.get(timeout=60).strip().lower() in ("y", "yes", "ㅛ", "네", "응", "예")
         except queue.Empty:
             return False
         finally:

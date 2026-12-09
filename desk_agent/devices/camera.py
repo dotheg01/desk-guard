@@ -64,6 +64,9 @@ class YoloCamera:
             self.cv2.putText(img, time.strftime("%H:%M:%S"), (8, h - 10), self.cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
             os.makedirs(os.path.dirname(self.save_path) or ".", exist_ok=True)
             self.cv2.imwrite(self.save_path, img)
+            hist = os.path.join(os.path.dirname(self.save_path) or ".", "inspect")
+            os.makedirs(hist, exist_ok=True)  # 검사마다 시각별 사본도 남긴다 (나중에 판정 근거 확인용)
+            self.cv2.imwrite(os.path.join(hist, time.strftime("%m%d_%H%M%S") + ".jpg"), img)
         except Exception:  # noqa: BLE001 — 저장 실패가 판정을 막으면 안 된다
             pass
 
