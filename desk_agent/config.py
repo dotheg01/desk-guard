@@ -27,8 +27,11 @@ class VisionConfig:
 @dataclass
 class LightConfig:
     ema_alpha: float = 0.3           # Lab.1 Part D의 EMA 계수
-    dark_on: int = 250               # EMA가 이보다 낮아지면 '어두움' (판정 보류)
-    dark_off: int = 320              # EMA가 이보다 높아지면 '밝음' (히스테리시스)
+    # 12-08 측정 3회 (results/hw_check_1208_{135230,140535,153156}.json): 실내 780~810,
+    #   손으로 가림 350~500 (꽉 덮으면 84). 손으로 가리는 시연이 되도록 500/580으로 올렸다.
+    #   시연 장소 조명이 600 아래면 다시 잴 것 (scripts/hw_check.py light).
+    dark_on: int = 500               # EMA가 이보다 낮아지면 '어두움' (판정 보류)
+    dark_off: int = 580              # EMA가 이보다 높아지면 '밝음' (히스테리시스)
     samples: int = 8                 # 검사 한 번에 읽는 조도 샘플 수
 
 
