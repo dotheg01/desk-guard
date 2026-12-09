@@ -137,3 +137,13 @@ def test_ble_packet_decode():
     assert len(pkt) == 20
     seq, accel = decode_imu(pkt)
     assert seq == 65535 and accel == (0.012, -0.03, 1.003)
+
+
+def test_lens_blocked():
+    import cv2
+    import numpy as np
+    from desk_agent.devices.camera import lens_blocked
+    assert lens_blocked(cv2, np.full((480, 640, 3), 20, np.uint8))          # 어두운 화면
+    assert lens_blocked(cv2, np.full((480, 640, 3), (60, 90, 140), np.uint8))  # 손바닥처럼 균일한 화면
+    rng = np.random.default_rng(0)
+    assert not lens_blocked(cv2, rng.integers(0, 255, (480, 640, 3), dtype=np.uint8))

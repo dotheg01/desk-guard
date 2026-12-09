@@ -14,6 +14,12 @@ from ..config import ITEMS, ZONES
 from ..judge import Detection
 
 
+def lens_blocked(cv2, frame, dark_mean=35, flat_std=10):
+    """렌즈가 가려졌거나 거의 검은 화면이면 True. 정상 책상 사진은 밝기 표준편차가 19 이상이었다 (데이터 410장)."""
+    g = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    return float(g.mean()) < dark_mean or float(g.std()) < flat_std
+
+
 class YoloCamera:
     def __init__(self, model_path="yolo11n.pt", device=0, imgsz=640, warmup=3,
                  save_path="results/inspect_latest.jpg", zone_bounds=(1 / 3, 2 / 3)):
@@ -48,6 +54,10 @@ class YoloCamera:
             dets = []
             for box, conf, cls in zip(res.boxes.xyxy.tolist(), res.boxes.conf.tolist(), res.boxes.cls.tolist()):
                 dets.append(Detection(self.names[int(cls)], float(conf), tuple(box)))
+            if lens_blocked(self.cv2, frame):
+                # 렌즈를 손으로 가리면 물건이 모두 '없음'으로 보여 빨강 경고가 났다 (12-09 실물 시험).
+                # 화면을 가린 손으로 보고 person을 넣어 '손이 가려 보류'로 처리한다 (판정 규칙·도구 스키마는 그대로).
+                dets.append(Detection("person", 1.0, (0.0, 0.0, float(frame.shape[1]), float(frame.shape[0]))))
             frames.append(dets)
         total = (time.perf_counter() - t0) * 1000
         if self.save_path and res is not None:
