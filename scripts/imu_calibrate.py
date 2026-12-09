@@ -53,7 +53,7 @@ class Recorder(ImuMonitor):
 def window_peaks(samples, t0, t1, win=0.5):
     peaks, cur, start = [], 0.0, t0
     for t, d in samples:
-        if t < t0 or t > t1:
+        if t < t0 or t >= t1:
             continue
         while t >= start + win:
             peaks.append(cur)
