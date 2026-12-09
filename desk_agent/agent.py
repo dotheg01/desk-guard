@@ -71,6 +71,19 @@ class Agent:
         self.inbox.put(("mqtt", text, False))
 
     # ---------- 처리 ----------
+    def _check_away_reply(self, text, reply):
+        """자리 비움 버튼인데 기준 저장이 실패했으면, 모델이 '시작했어요'라고 해도 실패로 바로잡는다."""
+        if text != EVENT_AWAY:
+            return reply
+        calls = [c for c in self.tools.ctx["calls"] if c["name"] == "save_baseline"]
+        if calls and not any(not c["blocked"] for c in calls):
+            why = calls[-1]["result"].get("error", "")
+            fixed = f"자리 비움을 시작하지 못했어요 ({why}). 물건이 잘 보이게 두고 버튼을 다시 눌러 주세요."
+            if self.verbose:
+                print(f"   [바로잡음] 기준 저장 실패 → 답변 교체")
+            return fixed
+        return reply
+
     def handle(self, source, text, shock=False):
         self.counter += 1
         rid = f"{time.strftime('%H%M%S')}-{self.counter:03d}"
@@ -84,6 +97,7 @@ class Agent:
         except Exception as e:  # LLM 서버 오류: 장치는 건드리지 않고 알린다
             reply, steps = f"(LLM 요청 실패: {e})", []
         total = time.perf_counter() - t0
+        reply = self._check_away_reply(text, reply)
         missing = self.tools.missing_actions()
         record = {"request_id": rid, "source": source, "input": text, "reply": reply,
                   "total_s": round(total, 3), "llm_steps": steps, "calls": self.tools.ctx["calls"],

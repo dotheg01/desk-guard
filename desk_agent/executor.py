@@ -72,6 +72,14 @@ class DeskTools:
 
     def save_baseline(self):
         obs, ok = self._observe()
+        # 자리 비움 버튼은 다시 누르기 번거로우니, 검출이 잠깐 흔들렸으면 두 번까지 다시 찍는다
+        # (12-09 실물 시험: 책 검출이 흔들려 첫 버튼이 저장되지 않았는데 답변은 '시작했어요'였음)
+        if self.ctx["source"] == "event":
+            for _ in range(2):
+                if not (ok and obs["unstable"]):
+                    break
+                time.sleep(0.5)
+                obs, ok = self._observe()
         if not ok:
             return {"error": "카메라 프레임을 얻지 못해 기존 기준을 유지함"}
         if obs["person"]:
