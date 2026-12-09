@@ -2,6 +2,8 @@
 // 15주차 Lab.4 Part C의 ble_imu.ino 구조(UUID, 20 byte 패킷 <H9h, PERIOD characteristic)를 따른다.
 // 보드는 측정과 전송만 한다. '건드림' 판단은 Jetson(desk_agent/sensors.py ImuMonitor)이 한다.
 // 바뀐 점: LED characteristic 제거(이 보드는 액추에이터로 쓰지 않음), 기본 주기 50 ms.
+// 피크 유지(12-09): BLE 전송은 약 16 Hz라 순간 두드림(수 ms)을 놓쳤다. 보드는 IMU를 계속(약 100 Hz) 읽고,
+//   전송 주기 동안 '정지 상태 |a|에서 가장 멀리 벗어난' 가속도 표본을 골라 보낸다. 패킷 형식은 그대로다.
 //
 // 설치: 보드 패키지 arduino:mbed_nano, 라이브러리 ArduinoBLE + (IMU_REV 1) Arduino_LSM9DS1
 //                                                           또는 (IMU_REV 2) Arduino_BMI270_BMM150
@@ -36,6 +38,9 @@ float ax, ay, az, gx, gy, gz, mx, my, mz;
 uint16_t periodMs = 50;
 uint16_t seq = 0;
 unsigned long lastSend = 0;
+float restMag = 1.0;              // 정지 상태 |a| (천천히 따라가는 평균)
+float pax = 0, pay = 0, paz = 1;  // 이번 전송 주기에서 가장 크게 벗어난 표본
+float peakDev = -1;
 
 int16_t toInt16(float x) {
   long r = lroundf(x);
@@ -73,7 +78,13 @@ void loop() {
   BLE.poll();
   digitalWrite(LEDB, BLE.connected() ? LOW : HIGH);
 
-  if (IMU.accelerationAvailable())  IMU.readAcceleration(ax, ay, az);
+  if (IMU.accelerationAvailable()) {
+    IMU.readAcceleration(ax, ay, az);
+    float mag = sqrtf(ax * ax + ay * ay + az * az);
+    float dev = fabsf(mag - restMag);
+    if (dev < 0.02f) restMag += 0.01f * (mag - restMag);   // 조용할 때만 정지 기준을 갱신
+    if (dev > peakDev) { peakDev = dev; pax = ax; pay = ay; paz = az; }
+  }
   if (IMU.gyroscopeAvailable())     IMU.readGyroscope(gx, gy, gz);
   if (IMU.magneticFieldAvailable()) IMU.readMagneticField(mx, my, mz);
 
@@ -81,7 +92,9 @@ void loop() {
     lastSend = millis();
     ImuPacket p;
     p.seq = seq++;
-    p.v[0] = toInt16(ax * 1000); p.v[1] = toInt16(ay * 1000); p.v[2] = toInt16(az * 1000);
+    if (peakDev < 0) { pax = ax; pay = ay; paz = az; }
+    p.v[0] = toInt16(pax * 1000); p.v[1] = toInt16(pay * 1000); p.v[2] = toInt16(paz * 1000);
+    peakDev = -1;                                              // 다음 주기 피크를 새로 찾는다
     p.v[3] = toInt16(gx * 10);   p.v[4] = toInt16(gy * 10);   p.v[5] = toInt16(gz * 10);
     p.v[6] = toInt16(mx * 10);   p.v[7] = toInt16(my * 10);   p.v[8] = toInt16(mz * 10);
     imuChar.writeValue((const uint8_t*)&p, sizeof(p));
