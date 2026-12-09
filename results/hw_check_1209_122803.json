@@ -1,0 +1,93 @@
+{
+ "time": "2026-12-09 12:27:49",
+ "checks": {
+  "uno": {
+   "ready": true,
+   "commands": [
+    {
+     "cmd": "LED red",
+     "ok": true,
+     "reply": "ACK 1 LED red",
+     "rtt_ms": 101.6,
+     "attempts": 1
+    },
+    {
+     "cmd": "LED green",
+     "ok": true,
+     "reply": "ACK 2 LED green",
+     "rtt_ms": 100.2,
+     "attempts": 1
+    },
+    {
+     "cmd": "LED blue",
+     "ok": true,
+     "reply": "ACK 3 LED blue",
+     "rtt_ms": 100.3,
+     "attempts": 1
+    },
+    {
+     "cmd": "LED yellow",
+     "ok": true,
+     "reply": "ACK 4 LED yellow",
+     "rtt_ms": 100.2,
+     "attempts": 1
+    },
+    {
+     "cmd": "LED off",
+     "ok": true,
+     "reply": "ACK 5 LED off",
+     "rtt_ms": 100.3,
+     "attempts": 1
+    },
+    {
+     "cmd": "SERVO 100",
+     "ok": true,
+     "reply": "ACK 6 SERVO 100",
+     "rtt_ms": 100.4,
+     "attempts": 1
+    },
+    {
+     "cmd": "SERVO 10",
+     "ok": true,
+     "reply": "ACK 7 SERVO 10",
+     "rtt_ms": 100.3,
+     "attempts": 1
+    }
+   ],
+   "rtt_ms": [
+    101.6,
+    100.2,
+    100.3,
+    100.2,
+    100.3,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.2,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.2,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.1,
+    100.1
+   ],
+   "light": 826,
+   "rtt_median_ms": 100.1,
+   "button": [
+    "BTN PRESSED",
+    "BTN RELEASED"
+   ],
+   "ok": true
+  }
+ }
+}
