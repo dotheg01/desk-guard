@@ -90,6 +90,6 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 
 ## 7. 열린 사항
 
-- 저장소는 Colab 학습 때문에 **임시 public**이었다. LLM·YOLO 학습이 모두 끝나 private으로 되돌릴 차례다.
+- 저장소는 2026-12-09 14:50에 다시 **private**으로 전환했다 (Colab 학습 끝). Jetson·Colab에서 clone·pull하려면 GitHub 인증이 필요하다 (gh auth login 등).
 - 16주차 시연 날짜 미정. 스케치·BLE·MQTT는 실물 확인 완료, YOLO는 우리 데이터로 재학습 필요.
 - 시드는 원래 "학번 끝 4자리" 안내였지만 v1은 0으로 돌렸다. 비교를 위해 v2도 0을 쓴다.
