@@ -63,6 +63,7 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 | 기본 yolo11n 책상 시험셋 50장 | conf 0.40 재현율 책 17.8% · 컵 95.1% · 병 77.8% · 사람 18.8% | `results/yolo_eval_base_yolo11n.json` |
 | YOLO 학습 (2026-12-09) 고정 카메라 시험셋 R@0.4 전 → 후 | 책 61.5→76.9 · 컵 90.0→96.7 · 병 81.8→100 · 사람 85.7→85.7 (test_old: 책 17.8→100) | `docs/YOLO_DATA.md`, `models/desk_yolo11n.pt` |
 | Jetson YOLO 추론 (2026-12-10) CPU / GPU / TRT FP16 / TRT INT8 | 366.1 / 35.6 / **25.4** / 21.7 ms, 물품 mAP50 0.970 / 0.970 / 0.969 / 0.959, R@0.4 동일 이상 → 시연은 FP16 | `docs/YOLO_DATA.md`, `results/yolo_eval_1210_*.json` |
+| YOLO v2 (2026-12-10, 흰 책상 추가) test_white R@0.4 v1 → v2 | 책 59.6→98.2 · 컵 97.4→100 · 병 94.1→85.3 · 사람 정밀도 48.6→93.0 (v1은 한 배경에 과적합) | `docs/YOLO_DATA.md`, `models/desk_yolo11n_v2.pt` |
 
 ### 2026-12-08 보드 1회차에서 확인한 것
 - 하드웨어 전부 동작: Uno(LED·서보·스위치·CdS, 포트 ACM1), Nano 33 BLE(IMU_REV 2 = BMI270, 16 Hz·손실 0), 카메라, MQTT(인증 broker, state·alert 수신).
@@ -84,7 +85,7 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 ## 6. 다음 할 일
 
 1. **[보드 3회차, 약 3시간]** RGB LED 교체·`hw_check uno` → 미룬 확인(자리 비움 버튼, 물건 집어 가기 즉시 경고) →
-   센서 융합 실험 → 휴대폰 MQTT → 시연 리허설·영상 녹화. 추가 학습 없음 (LLM v3, YOLO desk_yolo11n 확정).
+   센서 융합 실험 → 휴대폰 MQTT → 시연 리허설·영상 녹화. LLM v3 확정. YOLO는 12-10 흰 책상 과적합 발견으로 v2(`models/desk_yolo11n_v2.pt`) 학습.
 2. [보드 없이] 시연 대본·촬영 순서표, 센서 융합 실험표, 보고서 `【】` 채우기, 발표자료, 강좌 매핑표.
 3. [B] v3가 v2에서 바꾼 점 기록 → 보고서 E2 v1→v2→v3 설명.
 4. ~~YOLO GPU·TensorRT 최적화 전후 비교~~ 완료 (12-10, `docs/YOLO_DATA.md`). 실물 루프는 `--model models/desk_yolo11n_fp16.engine`.

@@ -1,0 +1,106 @@
+{
+ "split": "test_white",
+ "conf_system": 0.4,
+ "note": "Colab 출력(학습 후 점수 셀, 원본 yolo_eval_1210_061904.json)을 그대로 옮겨 적음. 원본 파일은 내려받지 못함.",
+ "results": [
+  {
+   "model": "yolo11n.pt",
+   "per_class": {
+    "book": {
+     "n_gt": 57,
+     "AP50": 0.95,
+     "P@0.4": 0.95,
+     "R@0.4": 0.667
+    },
+    "cup": {
+     "n_gt": 39,
+     "AP50": 0.947,
+     "P@0.4": 0.972,
+     "R@0.4": 0.897
+    },
+    "bottle": {
+     "n_gt": 34,
+     "AP50": 0.786,
+     "P@0.4": 0.944,
+     "R@0.4": 0.5
+    },
+    "person": {
+     "n_gt": 48,
+     "AP50": 0.896,
+     "P@0.4": 1.0,
+     "R@0.4": 0.667
+    }
+   },
+   "mAP50_items": 0.894,
+   "infer_ms_median": 15.0,
+   "n_images": 60,
+   "device": "auto"
+  },
+  {
+   "model": "/content/desk-guard/models/desk_yolo11n.pt",
+   "per_class": {
+    "book": {
+     "n_gt": 57,
+     "AP50": 0.769,
+     "P@0.4": 0.872,
+     "R@0.4": 0.596
+    },
+    "cup": {
+     "n_gt": 39,
+     "AP50": 0.986,
+     "P@0.4": 0.927,
+     "R@0.4": 0.974
+    },
+    "bottle": {
+     "n_gt": 34,
+     "AP50": 0.958,
+     "P@0.4": 0.914,
+     "R@0.4": 0.941
+    },
+    "person": {
+     "n_gt": 48,
+     "AP50": 0.422,
+     "P@0.4": 0.486,
+     "R@0.4": 0.375
+    }
+   },
+   "mAP50_items": 0.904,
+   "infer_ms_median": 12.3,
+   "n_images": 60,
+   "device": "auto"
+  },
+  {
+   "model": "/content/runs/detect/runs/desk/weights/best.pt",
+   "per_class": {
+    "book": {
+     "n_gt": 57,
+     "AP50": 0.967,
+     "P@0.4": 0.918,
+     "R@0.4": 0.982
+    },
+    "cup": {
+     "n_gt": 39,
+     "AP50": 0.995,
+     "P@0.4": 1.0,
+     "R@0.4": 1.0
+    },
+    "bottle": {
+     "n_gt": 34,
+     "AP50": 0.943,
+     "P@0.4": 0.935,
+     "R@0.4": 0.853
+    },
+    "person": {
+     "n_gt": 48,
+     "AP50": 0.945,
+     "P@0.4": 0.93,
+     "R@0.4": 0.833
+    }
+   },
+   "mAP50_items": 0.968,
+   "infer_ms_median": 11.8,
+   "n_images": 60,
+   "device": "auto"
+  }
+ ]
+}

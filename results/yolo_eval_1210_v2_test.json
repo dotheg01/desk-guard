@@ -1,0 +1,105 @@
+{
+ "split": "test",
+ "conf_system": 0.4,
+ "results": [
+  {
+   "model": "yolo11n.pt",
+   "per_class": {
+    "book": {
+     "n_gt": 26,
+     "AP50": 0.938,
+     "P@0.4": 1.0,
+     "R@0.4": 0.615
+    },
+    "cup": {
+     "n_gt": 30,
+     "AP50": 0.994,
+     "P@0.4": 1.0,
+     "R@0.4": 0.9
+    },
+    "bottle": {
+     "n_gt": 33,
+     "AP50": 0.967,
+     "P@0.4": 0.964,
+     "R@0.4": 0.818
+    },
+    "person": {
+     "n_gt": 28,
+     "AP50": 0.965,
+     "P@0.4": 0.96,
+     "R@0.4": 0.857
+    }
+   },
+   "mAP50_items": 0.966,
+   "infer_ms_median": 11.9,
+   "n_images": 40,
+   "device": "auto"
+  },
+  {
+   "model": "/content/desk-guard/models/desk_yolo11n.pt",
+   "per_class": {
+    "book": {
+     "n_gt": 26,
+     "AP50": 0.923,
+     "P@0.4": 0.952,
+     "R@0.4": 0.769
+    },
+    "cup": {
+     "n_gt": 30,
+     "AP50": 0.995,
+     "P@0.4": 1.0,
+     "R@0.4": 0.967
+    },
+    "bottle": {
+     "n_gt": 33,
+     "AP50": 0.992,
+     "P@0.4": 0.917,
+     "R@0.4": 1.0
+    },
+    "person": {
+     "n_gt": 28,
+     "AP50": 0.866,
+     "P@0.4": 0.857,
+     "R@0.4": 0.857
+    }
+   },
+   "mAP50_items": 0.97,
+   "infer_ms_median": 12.0,
+   "n_images": 40,
+   "device": "auto"
+  },
+  {
+   "model": "/content/runs/detect/runs/desk/weights/best.pt",
+   "per_class": {
+    "book": {
+     "n_gt": 26,
+     "AP50": 0.899,
+     "P@0.4": 1.0,
+     "R@0.4": 0.769
+    },
+    "cup": {
+     "n_gt": 30,
+     "AP50": 0.995,
+     "P@0.4": 1.0,
+     "R@0.4": 1.0
+    },
+    "bottle": {
+     "n_gt": 33,
+     "AP50": 0.975,
+     "P@0.4": 0.941,
+     "R@0.4": 0.97
+    },
+    "person": {
+     "n_gt": 28,
+     "AP50": 0.8,
+     "P@0.4": 0.821,
+     "R@0.4": 0.821
+    }
+   },
+   "mAP50_items": 0.956,
+   "infer_ms_median": 12.0,
+   "n_images": 40,
+   "device": "auto"
+  }
+ ]
+}
