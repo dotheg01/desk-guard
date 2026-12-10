@@ -77,7 +77,7 @@ def draw_zones(frame):
 def draw_boxes(frame, boxes):
     for name, conf, (x1, y1, x2, y2) in boxes:
         hit = name in TARGETS
-        color = (0, 200, 0) if conf >= CFG.vision.conf_threshold and hit else (0, 165, 255) if hit else (160, 160, 160)
+        color = (0, 200, 0) if conf >= CFG.vision.threshold(name) and hit else (0, 165, 255) if hit else (160, 160, 160)
         cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
         cv2.putText(frame, f"{name} {conf:.2f}", (x1, max(18, y1 - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.55, color, 2)
         cx = (x1 + x2) // 2

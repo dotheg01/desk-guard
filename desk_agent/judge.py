@@ -50,7 +50,7 @@ def stabilize(frames, frame_width, cfg: VisionConfig):
     for dets in frames:
         best = {}
         for d in dets:
-            if d.conf < cfg.conf_threshold:
+            if d.conf < cfg.threshold(d.label):
                 continue
             if d.label == cfg.person_label:
                 person_frames += 1 if "person" not in best else 0

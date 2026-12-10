@@ -16,12 +16,16 @@ COLORS = ("green", "red", "blue", "yellow", "off")
 @dataclass
 class VisionConfig:
     conf_threshold: float = 0.40     # 이보다 낮은 검출은 버린다
+    class_conf: dict = field(default_factory=lambda: {"book": 0.25})  # 물품별 기준 (책은 점수가 0.4 근처에서 흔들려 낮춤, 12-10)
     frames: int = 5                  # 한 번 검사할 때 찍는 프레임 수 (N)
     min_agree: int = 4               # N 중 이만큼 일치해야 위치·누락을 확정 (k)
     zone_bounds: tuple = (1 / 3, 2 / 3)  # 구역 경계 (화면 가로 비율)
     boundary_margin: float = 0.03    # 경계 ±이 범위의 중심점은 구역 미확정
     person_label: str = "person"     # 손·몸이 보이면 판정 보류
     recheck_rounds: int = 1          # IMU 근거 없이 변화가 보이면 다시 찍는 횟수
+
+    def threshold(self, label):
+        return self.class_conf.get(label, self.conf_threshold)
 
 
 @dataclass

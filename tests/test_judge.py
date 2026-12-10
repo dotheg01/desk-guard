@@ -33,6 +33,12 @@ def test_stabilize_low_conf_is_absent():
     assert "book" in obs["absent"]
 
 
+def test_class_conf_book_lower():
+    obs = stabilize(frames(det("book", 100, conf=0.3), det("cup", 300, conf=0.3)), W, CFG)
+    assert obs["items"] == {"book": "left"}  # 책만 0.25 기준, 컵은 0.40 기준
+    assert "cup" in obs["absent"]
+
+
 def test_stabilize_flicker_is_unstable():
     fr = [[det("cup", 300)], [det("cup", 300)], [det("cup", 300)], [], []]
     obs = stabilize(fr, W, CFG)
