@@ -8,7 +8,7 @@
   ```bash
   ./scripts/start_server.sh ft-qwen3-0.6b q06desk_v3.gguf
   export DESK_MQTT_USER=desk DESK_MQTT_PASS='…'
-  python3 -m desk_agent.agent --uno /dev/ttyACM1 --imu N33-DESK --model models/desk_yolo11n.pt
+  python3 -m desk_agent.agent --uno /dev/ttyACM1 --imu D6:C3:94:B0:3B:67 --model models/desk_yolo11n_fp16.engine
   ```
 - 시작 전 확인: 카메라 받침 테이프 자리, 책(가운데)·컵(왼쪽)·병(오른쪽), LED 꺼짐, 깃발 내림, `[ble] 연결됨`.
 

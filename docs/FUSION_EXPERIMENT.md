@@ -5,11 +5,11 @@
 
 | 조건 | 실행 |
 | --- | --- |
-| A. 카메라만 | `python3 -m desk_agent.agent --uno /dev/ttyACM1 --model models/desk_yolo11n.pt --no-mqtt` (`--imu` 없음 → 진동 없음) |
-| B. 카메라 + 진동 | `python3 -m desk_agent.agent --uno /dev/ttyACM1 --imu N33-DESK --model models/desk_yolo11n.pt --no-mqtt` |
+| A. 카메라만 | `python3 -m desk_agent.agent --uno /dev/ttyACM1 --model models/desk_yolo11n_fp16.engine --no-mqtt` (`--imu` 없음 → 진동 없음) |
+| B. 카메라 + 진동 | `python3 -m desk_agent.agent --uno /dev/ttyACM1 --imu D6:C3:94:B0:3B:67 --model models/desk_yolo11n_fp16.engine --no-mqtt` |
 
 실행할 때 `--log results/fusion_<조건>_<실험>.jsonl` 을 붙이면 그 실험 로그만 따로 저장된다 (판정·시각이 다 들어 있다).
-예: 조건 B 실험 1 → `... --imu N33-DESK ... --no-mqtt --log results/fusion_B_exp1.jsonl`
+예: 조건 B 실험 1 → `... --imu D6:C3:94:B0:3B:67 ... --no-mqtt --log results/fusion_B_exp1.jsonl`
 (조건 A는 `--imu`를 빼면 진동 이벤트가 없는 가짜 IMU가 붙는다.)
 
 ## 실험 1. 몰래 건드리고 제자리에 두기 (5회 × 2조건, 약 10분)
