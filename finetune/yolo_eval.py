@@ -73,16 +73,16 @@ def ap(tp_conf, n_gt):
     return float(np.trapezoid(np.interp(x, mrec, mpre), x) if hasattr(np, "trapezoid") else np.trapz(np.interp(x, mrec, mpre), x))
 
 
-def evaluate(model_path, images, label_dir):
+def evaluate(model_path, images, label_dir, device=None):
     from ultralytics import YOLO
-    m = YOLO(model_path)
+    m = YOLO(model_path, task="detect")
     name_to_ours = {i: NAMES.index(n) for i, n in m.names.items() if n in NAMES}
     per = {c: {"tp": [], "n_gt": 0, "tp40": 0, "fp40": 0} for c in range(len(NAMES))}
     times = []
     for f in images:
         gts = [(c, b) for c, *b in load_gt(os.path.join(label_dir, os.path.basename(f)[:-4] + ".txt"))]
         t0 = time.time()
-        r = m(f, conf=0.001, verbose=False)[0]
+        r = m(f, conf=0.001, verbose=False, **({"device": device} if device is not None else {}))[0]
         times.append((time.time() - t0) * 1000)
         preds = [(name_to_ours[int(c)], float(s), [float(v) for v in b])
                  for c, s, b in zip(r.boxes.cls, r.boxes.conf, r.boxes.xyxy) if int(c) in name_to_ours]
@@ -111,14 +111,16 @@ def main():
     p.add_argument("--data", default="desk_yolo")
     p.add_argument("--split", default="test")
     p.add_argument("--models", nargs="+", default=["yolo11n.pt"])
+    p.add_argument("--device", default=None, help="cpu 또는 0 (GPU). 비우면 자동 (.engine은 항상 GPU)")
     a = p.parse_args()
     images = sorted(glob.glob(os.path.join(a.data, "images", a.split, "*.jpg")))
     label_dir = os.path.join(a.data, "labels", a.split)
     res = {"split": a.split, "conf_system": CONF_SYSTEM, "results": []}
     for mp in a.models:
-        r = evaluate(mp, images, label_dir)
+        r = evaluate(mp, images, label_dir, a.device)
+        r["device"] = a.device or "auto"
         res["results"].append(r)
-        print(f"\n== {mp}  (이미지 {r['n_images']}장, 추론 중앙값 {r['infer_ms_median']} ms)")
+        print(f"\n== {mp} [{r['device']}]  (이미지 {r['n_images']}장, 추론 중앙값 {r['infer_ms_median']} ms)")
         print(f"   물품 mAP50 {r['mAP50_items']}")
         for k, v in r["per_class"].items():
             print(f"   {k:7s} n={v['n_gt']:3d}  AP50 {v['AP50']:.3f}  P@0.4 {v['P@0.4']:.3f}  R@0.4 {v['R@0.4']:.3f}")
