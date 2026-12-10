@@ -25,11 +25,19 @@ const int LIGHT_PIN = A0;
 const int SERVO_PIN = 9;
 const int FLAG_DOWN_DEG = 10;           // Python config.ActuatorConfig와 같은 값
 const unsigned long DEBOUNCE_MS = 30;
+const unsigned long SERVO_HOLD_MS = 700;  // 움직인 뒤 이 시간이 지나면 신호를 끊어 떨림을 막는다
 
 Servo servo;
 int lastReading = HIGH;
 int buttonState = HIGH;
 unsigned long lastChangeMs = 0;
+unsigned long servoMovedMs = 0;
+
+void moveServo(int deg) {
+  if (!servo.attached()) servo.attach(SERVO_PIN);
+  servo.write(deg);
+  servoMovedMs = millis();
+}
 
 void writeChannel(int pin, bool on) {
   digitalWrite(pin, (on ^ COMMON_ANODE) ? HIGH : LOW);
@@ -56,8 +64,7 @@ void setup() {
   pinMode(PIN_B, OUTPUT);
   setColor("off");
   pinMode(BUTTON_PIN, INPUT);        // 외부 풀업. 저항이 없으면 INPUT_PULLUP
-  servo.attach(SERVO_PIN);
-  servo.write(FLAG_DOWN_DEG);
+  moveServo(FLAG_DOWN_DEG);
   Serial.begin(115200);
   Serial.println("READY");
 }
@@ -97,7 +104,7 @@ void handleCommand() {
     int deg = value.toInt();
     bool numeric = value.length() > 0 && (isDigit(value[0]));
     if (numeric && deg >= 0 && deg <= 180) {   // Python도 검사하지만 장치에서 한 번 더 막는다
-      servo.write(deg);
+      moveServo(deg);
       reply(rid, "SERVO " + String(deg));
     } else {
       error(rid, cmd);
@@ -122,4 +129,5 @@ void checkButton() {
 void loop() {
   handleCommand();
   checkButton();
+  if (servo.attached() && millis() - servoMovedMs > SERVO_HOLD_MS) servo.detach();  // 깃발은 마찰로 제자리 유지
 }
