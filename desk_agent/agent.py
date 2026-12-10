@@ -12,7 +12,7 @@
     python3 -m desk_agent.agent --fake --llm mock          # 전부 가짜 장치 + 규칙 흉내 LLM
     python3 -m desk_agent.agent --fake --llm http://<jetson>:8080   # 가짜 장치 + 실제 LLM 서버
 Jetson에서:
-    python3 -m desk_agent.agent --uno /dev/ttyACM0 --imu N33-1234 --model models/yolo11n_fp16.engine
+    python3 -m desk_agent.agent --uno /dev/ttyACM0 --imu N33-1234 --model models/desk_yolo11n_fp16.engine
 """
 import argparse
 import json

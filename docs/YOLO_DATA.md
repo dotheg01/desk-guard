@@ -55,3 +55,16 @@
 - 남은 약점: 세운 책·손에 가린 책. 혼동행렬에서 배경 오검출(특히 person)이 많다 (`results/yolo_train_1209/`).
 - 모델: `models/desk_yolo11n.pt` (5.2MB, 저장소에 포함). 실행: `python3 -m desk_agent.agent ... --model models/desk_yolo11n.pt`
 - 결과: `results/yolo_eval_1209_fixedcam_before_after.json`, `results/yolo_eval_1209_testold_before_after.json`
+
+## Jetson GPU·TensorRT 최적화 (2026-12-10, Orin Nano, 고정 카메라 시험셋 40장)
+| 모델 | 실행 | 추론 중앙값 | 물품 mAP50 | R@0.4 책 · 컵 · 병 · 사람 | 크기 |
+| --- | --- | --- | --- | --- | --- |
+| desk_yolo11n.pt | CPU (PyTorch) | 366.1 ms | 0.970 | 76.9 · 96.7 · 100 · 85.7 | 5.3 MB |
+| desk_yolo11n.pt | GPU (PyTorch CUDA) | 35.6 ms | 0.970 | 76.9 · 96.7 · 100 · 85.7 | 5.3 MB |
+| desk_yolo11n_fp16.engine | GPU (TensorRT FP16) | 25.4 ms | 0.969 | 76.9 · 100 · 100 · 85.7 | 8.3 MB |
+| desk_yolo11n_int8.engine | GPU (TensorRT INT8) | 21.7 ms | 0.959 | 76.9 · 100 · 100 · 85.7 | 5.3 MB |
+- CPU → TensorRT FP16 약 14배, INT8 약 17배 빠름. conf 0.40 판정(재현율)은 네 가지 모두 같거나 좋고, INT8만 AP50이 0.01 떨어졌다 (보정 사진은 학습셋).
+- **시연·실물 루프는 FP16 엔진** (정확도 손실 없음, INT8과 차이 4 ms는 요청당 약 4 s에 비해 무시할 만함). INT8은 최적화 실험 결과로 보고서에 쓴다.
+- 실행: `python3 -m desk_agent.agent ... --model models/desk_yolo11n_fp16.engine`. 엔진 파일은 Jetson·TensorRT 10.3 전용이라 저장소에 올리지 않고 `bash scripts/yolo_gpu_bench.sh`로 다시 만든다 (FP16 약 7분, INT8 약 10분).
+- 환경: jetson-ai-lab torch 2.11.0(cu126) + `nvidia-cudss-cu12<1`·cusparselt, `LD_LIBRARY_PATH`는 그 두 폴더만 (cu13 cudnn이 섞이면 CUDNN_STATUS_NOT_INITIALIZED), INT8 보정에는 numpy 2용 matplotlib(≥3.8) 필요.
+- 결과 파일: `results/yolo_eval_1210_*.json` (CPU 1개 · GPU 3종 1개, Jetson에서 가져올 예정).

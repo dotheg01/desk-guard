@@ -62,13 +62,14 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
 | Jetson 모델 비교 (2026-12-09, 세진) 첫 호출 / 전체 대화 | FunctionGemma 원본 12.9/12.1 · Qwen3 0.6B 원본 58.9/27.4 · Qwen3 1.7B 원본 61.3/28.2 · **v1 82.3/70.2 · v2 89.5/84.7 · v3 87.1/85.5** (v3는 서버 500 오류 1문항 포함) | `results/results_jetson_{fg-base,q06-base,q17-base,v1,q06-v2,q06-v3}.json` |
 | 기본 yolo11n 책상 시험셋 50장 | conf 0.40 재현율 책 17.8% · 컵 95.1% · 병 77.8% · 사람 18.8% | `results/yolo_eval_base_yolo11n.json` |
 | YOLO 학습 (2026-12-09) 고정 카메라 시험셋 R@0.4 전 → 후 | 책 61.5→76.9 · 컵 90.0→96.7 · 병 81.8→100 · 사람 85.7→85.7 (test_old: 책 17.8→100) | `docs/YOLO_DATA.md`, `models/desk_yolo11n.pt` |
+| Jetson YOLO 추론 (2026-12-10) CPU / GPU / TRT FP16 / TRT INT8 | 366.1 / 35.6 / **25.4** / 21.7 ms, 물품 mAP50 0.970 / 0.970 / 0.969 / 0.959, R@0.4 동일 이상 → 시연은 FP16 | `docs/YOLO_DATA.md`, `results/yolo_eval_1210_*.json` |
 
 ### 2026-12-08 보드 1회차에서 확인한 것
 - 하드웨어 전부 동작: Uno(LED·서보·스위치·CdS, 포트 ACM1), Nano 33 BLE(IMU_REV 2 = BMI270, 16 Hz·손실 0), 카메라, MQTT(인증 broker, state·alert 수신).
 - 조도: 실내 400~800, 가리면 84 → 기준 250/320 유지.
 - 실물 루프 성공(LLM→도구→ACK), Guardrail 차단·HITL 확인 동작. 약점은 인식: 기본 YOLO가 위에서 본 책·종이컵·투명병을 불안정하게 잡음 (카메라도 손으로 들고 찍음).
 - 고친 것: Uno READY 콜백 경합, BLE 재연결(GAP 이름·남은 연결), 충격 이벤트 쿨다운 5초·2초 대기, 카메라 옛 프레임 버리기, 답변 반복 정리, 정책 액션 완료 시 루프 종료.
-- Jetson torch는 PyPI 일반판(CPU, 약 360ms/장). jetson-ai-lab 판은 libcudss 없음 → GPU/TensorRT는 나중에 도커로.
+- Jetson torch는 PyPI 일반판(CPU, 약 360ms/장). jetson-ai-lab 판은 libcudss 없음 → (12-10 해결: cudss<1 설치, 도커 없이 GPU·TensorRT 동작)
 - YOLO 데이터 263장(손으로 든 카메라, 종이컵·투명병·흰 책) 자동 라벨 완료 → `docs/YOLO_DATA.md`. zip은 이승우 PC.
 
 ### 2026-12-09 보드 2회차에서 확인한 것
@@ -86,7 +87,7 @@ set_led(color), set_flag(up), send_alert(level, message). LED·깃발·알림은
    센서 융합 실험 → 휴대폰 MQTT → 시연 리허설·영상 녹화. 추가 학습 없음 (LLM v3, YOLO desk_yolo11n 확정).
 2. [보드 없이] 시연 대본·촬영 순서표, 센서 융합 실험표, 보고서 `【】` 채우기, 발표자료, 강좌 매핑표.
 3. [B] v3가 v2에서 바꾼 점 기록 → 보고서 E2 v1→v2→v3 설명.
-4. (선택) YOLO TensorRT 도커로 GPU 추론 → 최적화 전후 비교.
+4. ~~YOLO GPU·TensorRT 최적화 전후 비교~~ 완료 (12-10, `docs/YOLO_DATA.md`). 실물 루프는 `--model models/desk_yolo11n_fp16.engine`.
 
 ## 7. 열린 사항
 
