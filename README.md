@@ -5,7 +5,7 @@ Jetson Orin Nano에서 파인튜닝한 LLM 오케스트레이터(Qwen3 0.6B)가 
 지능형 IoT 에이전트. LLM과 전문가 모델의 추론은 모두 Jetson 안에서 한다 (인터넷을 끊은 상태에서도 동작).
 지능형IoT통신시스템 2026 기말 프로젝트 (이승우 · 김세진).
 
-시연 영상: 【링크】 (시연 2분 11초 · 백업 1분)
+시연 영상: [시연 2분 11초](https://youtu.be/kn9RcCah3Zw) · [백업 1분](https://youtu.be/Um-NLFKfYKc) · 최종 보고서: [docs/desk-guard_최종보고서.pdf](docs/desk-guard_최종보고서.pdf)
 
 ## 1. 시스템 구성
 
@@ -160,15 +160,15 @@ python3 scripts/log_summary.py results/run.jsonl              # 전체 루프 �
 | YOLO v2 추론 (고정 카메라 시험셋 40장) | CPU 363.3 / GPU FP32 35.6 / **TRT FP16 25.1** / TRT INT8 22.7 ms, 물품 mAP50 0.956 / 0.956 / 0.956 / 0.958 | `results/yolo_eval_1213_211429.json`, `..._211440.json` |
 | YOLO v1 → v2 (흰 책상 시험셋 60장 R@0.4) | 책 59.6 → **98.2%**, 사람 정밀도 48.6 → 93.0% | `results/yolo_eval_1210_v2_testwhite.json` |
 | 전체 루프 (시연, YOLO FP16, 39요청) | 중앙값 **3.14 s** / p95 6.12 s (비전 0.43 s, LLM 1.62 s, Serial 62 ms) | `results/summary_demo_1212.txt` |
-| 메모리·전력 (tegrastats) | RAM 3.1 GB(대기, LLM 서버) → 최대 4.0 GB / 7.4 GB, VDD_IN 평균 5.2 W · 최대 15.9 W, GPU 최대 99% | `results/tegrastats_*_1213.txt` |
+| 메모리·전력 (tegrastats) | RAM 3.1 GB(대기, LLM 서버) → 최대 4.0 GB / 7.6 GB (4,024 / 7,620 MB), VDD_IN 평균 5.2 W · 최대 15.9 W, GPU 최대 99% | `results/tegrastats_*_1213.txt` |
 | 시연 시나리오 자동 검증 | mock 7/7, LLM v3 7/7 | `results/scenario_*_1213.json` |
 
 ## 8. 팀원 및 역할
 
 | 팀원 | 역할 (산출물) | 기여도 |
 | --- | --- | --- |
-| 이승우 (dotheg01) | 에이전트 핵심 로직·도구·Guardrails, Arduino 스케치 2종, YOLO 데이터·학습(v1·v2)·TensorRT 최적화, 센서 기준값 측정, 평가셋 A, 생성기 v2, 보드 측정, 시연 영상 편집 | 【】% |
-| 김세진 (sews82) | 평가셋 B, 생성기 말투·동의어 추가와 누수 검사, Colab v2·v3 학습·GGUF, Jetson 모델 6종 평가, 12-12 보드 점검(서보·BLE·MQTT), 시연 촬영, 보고서 초안 | 【】% |
+| 이승우 (dotheg01) | 에이전트 핵심 로직·도구·Guardrails, Arduino 스케치 2종, YOLO 데이터·학습(v1·v2)·TensorRT 최적화, 센서 기준값 측정, 평가셋 A, 생성기 v2, 보드 측정, 시연 영상 편집 | 50% |
+| 김세진 (sews82) | 평가셋 B, 생성기 말투·동의어 추가와 누수 검사, Colab v2·v3 학습·GGUF, Jetson 모델 6종 평가, 12-12 보드 점검(서보·BLE·MQTT), 시연 촬영, 보고서 초안 | 50% |
 
 담당별 할 일: [docs/ROLES.md](docs/ROLES.md)
 
