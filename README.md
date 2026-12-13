@@ -168,7 +168,7 @@ python3 scripts/log_summary.py results/run.jsonl              # 전체 루프 �
 | 팀원 | 역할 (산출물) | 기여도 |
 | --- | --- | --- |
 | 이승우 (dotheg01) | 에이전트 핵심 로직·도구·Guardrails, Arduino 스케치 2종, YOLO 데이터·학습(v1·v2)·TensorRT 최적화, 센서 기준값 측정, 평가셋 A, 생성기 v2, 보드 측정, 시연 영상 편집 | 50% |
-| 김세진 (sews82) | 평가셋 B, 생성기 말투·동의어 추가와 누수 검사, Colab v2·v3 학습·GGUF, Jetson 모델 6종 평가, 12-12 보드 점검(서보·BLE·MQTT), 시연 촬영, 보고서 초안 | 50% |
+| 김세진 (sews82) | 평가셋 B, 생성기 말투·동의어 추가와 누수 검사, Colab v2·v3 학습·GGUF, Jetson 모델 6종 평가, 12-12 보드 점검(서보·BLE·MQTT), 시연 촬영, 보고서 초안, 발표 | 50% |
 
 담당별 할 일: [docs/ROLES.md](docs/ROLES.md)
 
