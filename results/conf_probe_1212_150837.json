@@ -1,0 +1,74 @@
+{
+ "time": "1212_150837",
+ "frames": 40,
+ "results": [
+  {
+   "model": "models/desk_yolo11n_v2_fp16.engine",
+   "imgsz": 640,
+   "items": {
+    "book": {
+     "min": 0.16,
+     "median": 0.456,
+     "max": 0.602,
+     "threshold": 0.25,
+     "pass_ratio": 0.975
+    },
+    "cup": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.063,
+     "threshold": 0.4,
+     "pass_ratio": 0.0
+    },
+    "bottle": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.0,
+     "threshold": 0.4,
+     "pass_ratio": 0.0
+    },
+    "person": {
+     "min": 0.098,
+     "median": 0.143,
+     "max": 0.296,
+     "threshold": 0.4,
+     "pass_ratio": 0.0
+    }
+   }
+  },
+  {
+   "model": "models/desk_yolo11n_fp16.engine",
+   "imgsz": 640,
+   "items": {
+    "book": {
+     "min": 0.079,
+     "median": 0.118,
+     "max": 0.187,
+     "threshold": 0.25,
+     "pass_ratio": 0.0
+    },
+    "cup": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.0,
+     "threshold": 0.4,
+     "pass_ratio": 0.0
+    },
+    "bottle": {
+     "min": 0.0,
+     "median": 0.0,
+     "max": 0.0,
+     "threshold": 0.4,
+     "pass_ratio": 0.0
+    },
+    "person": {
+     "min": 0.475,
+     "median": 0.587,
+     "max": 0.683,
+     "threshold": 0.4,
+     "pass_ratio": 1.0
+    }
+   }
+  }
+ ]
+}

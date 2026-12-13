@@ -23,7 +23,7 @@ const int PIN_R = 3, PIN_G = 5, PIN_B = 11;
 const int BUTTON_PIN = 6;
 const int LIGHT_PIN = A0;
 const int SERVO_PIN = 9;
-const int FLAG_DOWN_DEG = 10;           // Python config.ActuatorConfig와 같은 값
+const int FLAG_DOWN_DEG = 100;           // Python config.ActuatorConfig와 같은 값
 const unsigned long DEBOUNCE_MS = 30;
 const unsigned long SERVO_HOLD_MS = 700;  // 움직인 뒤 이 시간이 지나면 신호를 끊어 떨림을 막는다
 

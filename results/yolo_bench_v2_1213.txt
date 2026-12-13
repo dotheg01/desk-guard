@@ -1,0 +1,166 @@
+2.11.0 Orin
+WARNING ⚠️ 'int8' is deprecated and will be removed in the future. Use 'quantize' instead.
+Ultralytics 8.4.230 🚀 Python-3.10.12 torch-2.11.0 CUDA:0 (Orin, 7620MiB)
+YOLO11n summary (fused): 101 layers, 2,597,780 parameters, 0 gradients, 6.4 GFLOPs
+
+[34m[1mPyTorch:[0m starting from 'models/desk_yolo11n_v2.pt' with input shape (1, 3, 640, 640) BCHW and output shape(s) (1, 8, 8400) (5.2 MB)
+
+[34m[1mONNX:[0m starting export with onnx 1.23.2 opset 18...
+[34m[1mONNX:[0m slimming with onnxslim 0.1.99...
+[0;93m2026-12-13 21:04:29.846406356 [W:onnxruntime:Default, device_discovery.cc:211 DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:91 ReadFileContents Failed to open file: "/sys/class/drm/card1/device/vendor"[m
+[34m[1mONNX:[0m export success ✅ 4.3s, saved as 'models/desk_yolo11n_v2.onnx' (10.2 MB)
+[34m[1mTensorRT:[0m collecting INT8 calibration images from 'data=desk_yolo2/data.yaml'
+[34m[1mval: [0mFast image access ✅ (ping: 0.0±0.0 ms, read: 269.2±65.4 MB/s, size: 63.8 KB)
+[K[34m[1mval: [0mScanning /home/hansungai/desk-guard/desk_yolo2/labels/val.cache... 50 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 50/50 4.8Mit/s 0.0s
+WARNING ⚠️ [34m[1mTensorRT:[0m >300 images recommended for INT8 calibration, found 50 images.
+
+[34m[1mTensorRT:[0m starting export with TensorRT 10.3.0...
+[12/13/2026-21:04:31] [TRT] [I] [MemUsageChange] Init CUDA: CPU +1, GPU +0, now: CPU 698, GPU 4722 (MiB)
+[12/13/2026-21:04:33] [TRT] [I] [MemUsageChange] Init builder kernel library: CPU +928, GPU +1094, now: CPU 1669, GPU 5861 (MiB)
+[12/13/2026-21:04:33] [TRT] [I] ----------------------------------------------------------------
+[12/13/2026-21:04:33] [TRT] [I] Input filename:   models/desk_yolo11n_v2.onnx
+[12/13/2026-21:04:33] [TRT] [I] ONNX IR version:  0.0.8
+[12/13/2026-21:04:33] [TRT] [I] Opset version:    18
+[12/13/2026-21:04:33] [TRT] [I] Producer name:    pytorch
+[12/13/2026-21:04:33] [TRT] [I] Producer version: 2.11.0
+[12/13/2026-21:04:33] [TRT] [I] Domain:           
+[12/13/2026-21:04:33] [TRT] [I] Model version:    0
+[12/13/2026-21:04:33] [TRT] [I] Doc string:       
+[12/13/2026-21:04:33] [TRT] [I] ----------------------------------------------------------------
+[34m[1mTensorRT:[0m input "images" with shape(1, 3, 640, 640) DataType.FLOAT
+[34m[1mTensorRT:[0m output "output0" with shape(1, 8, 8400) DataType.FLOAT
+[34m[1mTensorRT:[0m building INT8 engine as models/desk_yolo11n_v2.engine
+[34m[1mTensorRT:[0m keeping 26 layers at their accuracy precision
+[12/13/2026-21:04:33] [TRT] [I] Perform graph optimization on calibration graph.
+[12/13/2026-21:04:33] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/13/2026-21:04:39] [TRT] [I] Detected 1 inputs and 3 output network tensors.
+[12/13/2026-21:04:42] [TRT] [I] Total Host Persistent Memory: 455600
+[12/13/2026-21:04:42] [TRT] [I] Total Device Persistent Memory: 1289728
+[12/13/2026-21:04:42] [TRT] [I] Total Scratch Memory: 4608
+[12/13/2026-21:04:42] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 363 steps to complete.
+[12/13/2026-21:04:42] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 65.9456ms to assign 14 blocks to 363 nodes requiring 25736704 bytes.
+[12/13/2026-21:04:42] [TRT] [I] Total Activation Memory: 25736704
+[12/13/2026-21:04:42] [TRT] [I] Total Weights Memory: 12999684
+[12/13/2026-21:04:42] [TRT] [I] Engine generation completed in 8.47615 seconds.
+[12/13/2026-21:04:42] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +26, now: CPU 0, GPU 43 (MiB)
+[12/13/2026-21:04:42] [TRT] [I] Starting Calibration.
+[12/13/2026-21:04:43] [TRT] [I]   Calibrated batch 0 in 0.552271 seconds.
+[12/13/2026-21:04:43] [TRT] [I]   Calibrated batch 1 in 0.519526 seconds.
+[12/13/2026-21:04:44] [TRT] [I]   Calibrated batch 2 in 0.480877 seconds.
+[12/13/2026-21:04:44] [TRT] [I]   Calibrated batch 3 in 0.50247 seconds.
+[12/13/2026-21:04:45] [TRT] [I]   Calibrated batch 4 in 0.564411 seconds.
+[12/13/2026-21:04:45] [TRT] [I]   Calibrated batch 5 in 0.50039 seconds.
+[12/13/2026-21:04:46] [TRT] [I]   Calibrated batch 6 in 0.47606 seconds.
+[12/13/2026-21:04:46] [TRT] [I]   Calibrated batch 7 in 0.484028 seconds.
+[12/13/2026-21:04:47] [TRT] [I]   Calibrated batch 8 in 0.487296 seconds.
+[12/13/2026-21:04:47] [TRT] [I]   Calibrated batch 9 in 0.493488 seconds.
+[12/13/2026-21:04:48] [TRT] [I]   Calibrated batch 10 in 0.478472 seconds.
+[12/13/2026-21:04:48] [TRT] [I]   Calibrated batch 11 in 0.528563 seconds.
+[12/13/2026-21:04:49] [TRT] [I]   Calibrated batch 12 in 0.50046 seconds.
+[12/13/2026-21:04:49] [TRT] [I]   Calibrated batch 13 in 0.495209 seconds.
+[12/13/2026-21:04:50] [TRT] [I]   Calibrated batch 14 in 0.489437 seconds.
+[12/13/2026-21:04:50] [TRT] [I]   Calibrated batch 15 in 0.474671 seconds.
+[12/13/2026-21:04:51] [TRT] [I]   Calibrated batch 16 in 0.481067 seconds.
+[12/13/2026-21:04:51] [TRT] [I]   Calibrated batch 17 in 0.472593 seconds.
+[12/13/2026-21:04:52] [TRT] [I]   Calibrated batch 18 in 0.651431 seconds.
+[12/13/2026-21:04:53] [TRT] [I]   Calibrated batch 19 in 0.450038 seconds.
+[12/13/2026-21:04:53] [TRT] [I]   Calibrated batch 20 in 0.457914 seconds.
+[12/13/2026-21:04:54] [TRT] [I]   Calibrated batch 21 in 0.512143 seconds.
+[12/13/2026-21:04:54] [TRT] [I]   Calibrated batch 22 in 0.463122 seconds.
+[12/13/2026-21:04:55] [TRT] [I]   Calibrated batch 23 in 0.485704 seconds.
+[12/13/2026-21:04:55] [TRT] [I]   Calibrated batch 24 in 0.466397 seconds.
+[12/13/2026-21:04:56] [TRT] [I]   Calibrated batch 25 in 0.494141 seconds.
+[12/13/2026-21:04:56] [TRT] [I]   Calibrated batch 26 in 0.474602 seconds.
+[12/13/2026-21:04:57] [TRT] [I]   Calibrated batch 27 in 0.516486 seconds.
+[12/13/2026-21:04:57] [TRT] [I]   Calibrated batch 28 in 0.486451 seconds.
+[12/13/2026-21:04:58] [TRT] [I]   Calibrated batch 29 in 0.488956 seconds.
+[12/13/2026-21:04:58] [TRT] [I]   Calibrated batch 30 in 0.490884 seconds.
+[12/13/2026-21:04:59] [TRT] [I]   Calibrated batch 31 in 0.482314 seconds.
+[12/13/2026-21:04:59] [TRT] [I]   Calibrated batch 32 in 0.478236 seconds.
+[12/13/2026-21:05:00] [TRT] [I]   Calibrated batch 33 in 0.486201 seconds.
+[12/13/2026-21:05:00] [TRT] [I]   Calibrated batch 34 in 0.480333 seconds.
+[12/13/2026-21:05:01] [TRT] [I]   Calibrated batch 35 in 0.469517 seconds.
+[12/13/2026-21:05:01] [TRT] [I]   Calibrated batch 36 in 0.470803 seconds.
+[12/13/2026-21:05:02] [TRT] [I]   Calibrated batch 37 in 0.472907 seconds.
+[12/13/2026-21:05:02] [TRT] [I]   Calibrated batch 38 in 0.495313 seconds.
+[12/13/2026-21:05:03] [TRT] [I]   Calibrated batch 39 in 0.471803 seconds.
+[12/13/2026-21:05:03] [TRT] [I]   Calibrated batch 40 in 0.466389 seconds.
+[12/13/2026-21:05:04] [TRT] [I]   Calibrated batch 41 in 0.504883 seconds.
+[12/13/2026-21:05:04] [TRT] [I]   Calibrated batch 42 in 0.480189 seconds.
+[12/13/2026-21:05:05] [TRT] [I]   Calibrated batch 43 in 0.47194 seconds.
+[12/13/2026-21:05:05] [TRT] [I]   Calibrated batch 44 in 0.473938 seconds.
+[12/13/2026-21:05:06] [TRT] [I]   Calibrated batch 45 in 0.475569 seconds.
+[12/13/2026-21:05:06] [TRT] [I]   Calibrated batch 46 in 0.468835 seconds.
+[12/13/2026-21:05:07] [TRT] [I]   Calibrated batch 47 in 0.502128 seconds.
+[12/13/2026-21:05:07] [TRT] [I]   Calibrated batch 48 in 0.470604 seconds.
+[12/13/2026-21:05:08] [TRT] [I]   Calibrated batch 49 in 0.465452 seconds.
+[12/13/2026-21:05:08] [TRT] [I]   Post Processing Calibration data in 0.0043301 seconds.
+[12/13/2026-21:05:08] [TRT] [I] Calibration completed in 34.2762 seconds.
+[12/13/2026-21:05:08] [TRT] [I] Writing Calibration Cache for calibrator: TRT-100300-MinMaxCalibration
+[12/13/2026-21:05:08] [TRT] [I] Local timing cache in use. Profiling results in this builder pass will not be stored.
+[12/13/2026-21:13:27] [TRT] [I] Detected 1 inputs and 3 output network tensors.
+[12/13/2026-21:14:06] [TRT] [I] Total Host Persistent Memory: 508432
+[12/13/2026-21:14:06] [TRT] [I] Total Device Persistent Memory: 0
+[12/13/2026-21:14:06] [TRT] [I] Total Scratch Memory: 0
+[12/13/2026-21:14:06] [TRT] [I] [BlockAssignment] Started assigning block shifts. This will take 148 steps to complete.
+[12/13/2026-21:14:06] [TRT] [I] [BlockAssignment] Algorithm ShiftNTopDown took 18.3182ms to assign 9 blocks to 148 nodes requiring 6995968 bytes.
+[12/13/2026-21:14:06] [TRT] [I] Total Activation Memory: 6995456
+[12/13/2026-21:14:06] [TRT] [I] Total Weights Memory: 2911236
+[12/13/2026-21:14:06] [TRT] [I] Engine generation completed in 538.19 seconds.
+[12/13/2026-21:14:06] [TRT] [I] [MemUsageStats] Peak memory usage of TRT CPU/GPU memory allocators: CPU 10 MiB, GPU 119 MiB
+[12/13/2026-21:14:07] [TRT] [I] [MemUsageStats] Peak memory usage during Engine building and serialization: CPU: 2919 MiB
+[34m[1mTensorRT:[0m export success ✅ 580.9s, saved as 'models/desk_yolo11n_v2.engine' (5.4 MB)
+
+Export complete (582.7s)
+Results saved to [1m/home/hansungai/desk-guard/models/desk_yolo11n_v2.engine[0m
+Predict:         yolo predict task=detect model=models/desk_yolo11n_v2.engine imgsz=640 
+Validate:        yolo val task=detect model=models/desk_yolo11n_v2.engine imgsz=640  
+Visualize:       https://netron.app
+
+== models/desk_yolo11n_v2.pt [cpu]  (이미지 40장, 추론 중앙값 363.3 ms)
+   물품 mAP50 0.956
+   book    n= 26  AP50 0.899  P@0.4 1.000  R@0.4 0.769
+   cup     n= 30  AP50 0.995  P@0.4 1.000  R@0.4 1.000
+   bottle  n= 33  AP50 0.975  P@0.4 0.941  R@0.4 0.970
+   person  n= 28  AP50 0.800  P@0.4 0.821  R@0.4 0.821
+
+저장: results/yolo_eval_1213_211429.json
+
+== models/desk_yolo11n_v2.pt [0]  (이미지 40장, 추론 중앙값 35.6 ms)
+   물품 mAP50 0.956
+   book    n= 26  AP50 0.899  P@0.4 1.000  R@0.4 0.769
+   cup     n= 30  AP50 0.995  P@0.4 1.000  R@0.4 1.000
+   bottle  n= 33  AP50 0.975  P@0.4 0.941  R@0.4 0.970
+   person  n= 28  AP50 0.800  P@0.4 0.821  R@0.4 0.821
+Loading models/desk_yolo11n_v2_fp16.engine for TensorRT inference...
+[12/13/2026-21:14:38] [TRT] [I] Loaded engine size: 8 MiB
+[12/13/2026-21:14:38] [TRT] [W] Using an engine plan file across different models of devices is not recommended and is likely to affect performance or even cause errors.
+[12/13/2026-21:14:38] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +9, now: CPU 0, GPU 14 (MiB)
+
+== models/desk_yolo11n_v2_fp16.engine [0]  (이미지 40장, 추론 중앙값 25.1 ms)
+   물품 mAP50 0.956
+   book    n= 26  AP50 0.896  P@0.4 1.000  R@0.4 0.769
+   cup     n= 30  AP50 0.995  P@0.4 1.000  R@0.4 1.000
+   bottle  n= 33  AP50 0.977  P@0.4 0.970  R@0.4 0.970
+   person  n= 28  AP50 0.818  P@0.4 0.821  R@0.4 0.821
+Loading models/desk_yolo11n_v2_int8.engine for TensorRT inference...
+[12/13/2026-21:14:39] [TRT] [I] Loaded engine size: 5 MiB
+[12/13/2026-21:14:39] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +7, now: CPU 0, GPU 9 (MiB)
+
+== models/desk_yolo11n_v2_int8.engine [0]  (이미지 40장, 추론 중앙값 22.7 ms)
+   물품 mAP50 0.958
+   book    n= 26  AP50 0.895  P@0.4 1.000  R@0.4 0.769
+   cup     n= 30  AP50 0.995  P@0.4 1.000  R@0.4 1.000
+   bottle  n= 33  AP50 0.985  P@0.4 0.970  R@0.4 0.970
+   person  n= 28  AP50 0.861  P@0.4 0.889  R@0.4 0.857
+
+저장: results/yolo_eval_1213_211440.json
+total 58M
+-rw-rw-r-- 1 hansungai hansungai 8.3M 12월 10 12:34 desk_yolo11n_fp16.engine
+-rw-rw-r-- 1 hansungai hansungai 5.3M 12월 10 12:45 desk_yolo11n_int8.engine
+-rw-rw-r-- 1 hansungai hansungai  11M 12월 10 12:36 desk_yolo11n.onnx
+-rw-rw-r-- 1 hansungai hansungai 5.3M 12월  9 13:57 desk_yolo11n.pt
+-rw-rw-r-- 1 hansungai hansungai 8.2M 12월 12 15:05 desk_yolo11n_v2_fp16.engine
+-rw-rw-r-- 1 hansungai hansungai 5.4M 12월 13 21:14 desk_yolo11n_v2_int8.engine
+-rw-rw-r-- 1 hansungai hansungai  11M 12월 13 21:04 desk_yolo11n_v2.onnx
+-rw-rw-r-- 1 hansungai hansungai 5.3M 12월 12 14:57 desk_yolo11n_v2.pt

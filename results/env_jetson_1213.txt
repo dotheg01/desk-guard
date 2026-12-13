@@ -1,0 +1,57 @@
+== L4T
+# R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025
+# KERNEL_VARIANT: oot
+TARGET_USERSPACE_LIB_DIR=nvidia
+TARGET_USERSPACE_LIB_DIR_PATH=usr/lib/aarch64-linux-gnu/nvidia
+== 전력 모드
+NV Power Mode: MAXN_SUPER
+2
+== 메모리
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       3.6Gi       2.3Gi        34Mi       1.5Gi       3.6Gi
+Swap:          3.7Gi       8.0Mi       3.7Gi
+== 파이썬 패키지
+torch 2.11.0 cuda True
+ultralytics 8.4.230
+tensorrt 10.3.0
+== 모델 파일
+/home/hansungai/models/:
+total 3.6G
+-rw-rw-r-- 1 hansungai hansungai 279M 11월 30 16:40 fg8_s3049.gguf
+-rw-rw-r-- 1 hansungai hansungai 279M 11월 26 14:32 fg_s3049.gguf
+lrwxrwxrwx 1 hansungai hansungai   13 11월 30 17:36 functiongemma-arduino-Q8_0.gguf -> fg_s3049.gguf
+-rw-r--r-- 1 hansungai hansungai 610M 12월  9 11:48 q06desk_v2.gguf
+-rw-r--r-- 1 hansungai hansungai 610M 12월  9 11:51 q06desk_v3.gguf
+-rw-rw-r-- 1 hansungai hansungai 610M 11월 26 14:37 q06_s3049.gguf
+-rw-rw-r-- 1 hansungai hansungai 610M 11월 30 16:40 q09_s3049.gguf
+lrwxrwxrwx 1 hansungai hansungai   14 11월 30 17:37 qwen3-0.6b-arduino-Q8_0.gguf -> q06_s3049.gguf
+-rw-rw-r-- 1 hansungai hansungai 610M 12월  8 15:44 qwen3-0.6b-desk-Q8_0.gguf
+
+models/:
+total 58M
+-rw-rw-r-- 1 hansungai hansungai 8.3M 12월 10 12:34 desk_yolo11n_fp16.engine
+-rw-rw-r-- 1 hansungai hansungai 5.3M 12월 10 12:45 desk_yolo11n_int8.engine
+-rw-rw-r-- 1 hansungai hansungai  11M 12월 10 12:36 desk_yolo11n.onnx
+-rw-rw-r-- 1 hansungai hansungai 5.3M 12월  9 13:57 desk_yolo11n.pt
+-rw-rw-r-- 1 hansungai hansungai 8.2M 12월 12 15:05 desk_yolo11n_v2_fp16.engine
+-rw-rw-r-- 1 hansungai hansungai 5.4M 12월 13 21:14 desk_yolo11n_v2_int8.engine
+-rw-rw-r-- 1 hansungai hansungai  11M 12월 13 21:04 desk_yolo11n_v2.onnx
+-rw-rw-r-- 1 hansungai hansungai 5.3M 12월 12 14:57 desk_yolo11n_v2.pt
+== 도커 이미지
+REPOSITORY                        TAG                               IMAGE ID       CREATED        SIZE
+ghcr.io/nvidia-ai-iot/llama_cpp   r36.4-tegra-aarch64-cu126-22.04   eaac0f57fdf1   8 months ago   13.1GB
+== USB 장치
+Bus 002 Device 002: ID 0bda:0489 Realtek Semiconductor Corp. 4-Port USB 3.0 Hub
+Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 001 Device 003: ID 13d3:3549 IMC Networks Bluetooth Radio
+Bus 001 Device 006: ID 046d:0825 Logitech, Inc. Webcam C270
+Bus 001 Device 005: ID 2341:0043 Arduino SA Uno R3 (CDC ACM)
+Bus 001 Device 004: ID 2341:805a Arduino SA Nano 33 BLE
+Bus 001 Device 002: ID 0bda:5489 Realtek Semiconductor Corp. 4-Port USB 2.0 Hub
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+== 보드
+Port         Protocol Type              Board Name          FQBN                        Core
+/dev/ttyACM0 serial   Serial Port (USB) Arduino Nano 33 BLE arduino:mbed_nano:nano33ble arduino:mbed_nano
+/dev/ttyACM1 serial   Serial Port (USB) Arduino UNO         arduino:avr:uno             arduino:avr
+/dev/ttyAMA0 serial   Serial Port       Unknown
+

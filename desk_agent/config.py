@@ -56,8 +56,8 @@ class ImuConfig:
 
 @dataclass
 class ActuatorConfig:
-    flag_up_deg: int = 100           # 경고 깃발을 올린 각도 (LLM은 각도를 정하지 않는다)
-    flag_down_deg: int = 10
+    flag_up_deg: int = 10           # 경고 깃발을 올린 각도 (LLM은 각도를 정하지 않는다)
+    flag_down_deg: int = 100
     ack_timeout_s: float = 1.0
     retries: int = 1
 

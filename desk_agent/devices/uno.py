@@ -113,7 +113,7 @@ class FakeUno(UnoBase):
         super().__init__(on_event)
         self.light = light
         self.led = "off"
-        self.servo = 10
+        self.servo = 100
         self.verbose = verbose
         self.drop_next = 0  # 테스트용: 다음 n번 응답을 보내지 않음 (무응답 시험)
 

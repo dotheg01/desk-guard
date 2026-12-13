@@ -1,0 +1,8 @@
+요청 72개
+  전체 루프            중앙값   3188.0 ms   p95  10450.0 ms   n=72
+  LLM 합계           중앙값   1555.5 ms   p95   3785.0 ms   n=72
+  비전(촬영+YOLO)      중앙값    493.7 ms   p95    551.7 ms   n=83
+  Serial RTT       중앙값     60.7 ms   p95     96.9 ms   n=31
+  LLM 생성 속도    평균 45.4 tok/s
+  Guardrail 차단   32건 {'set_flag': 11, 'set_led': 13, 'send_alert': 3, 'save_baseline': 5}
+  정책상 빠진 액션이 있던 요청 4건
